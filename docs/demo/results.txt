@@ -1,0 +1,14 @@
+word       recording    DTW dist similar score  rating          closest word   feedback
+------------------------------------------------------------------------------------------------------------------------
+rabbit     correct         0.567      99    98  mastered        rabbit         -
+rabbit     /w/ for /r/     0.723      92    69  needs_practice  rabbit         The /r/ sound at the start of the word may have sounded more
+leaf       correct         0.626      98    92  mastered        leaf           You said the word faster than the example. Slowing down a li
+leaf       /w/ for /l/     0.649      97    69  needs_practice  leaf           The /l/ sound at the start of the word may have sounded more
+spoon      correct         0.684      95    99  mastered        spoon          -
+spoon      'poon'          0.809      79    65  needs_practice  spoon          The /s/ sound at the start of the word may be missing or sou
+banana     correct         0.609      98    95  mastered        banana         -
+banana     'nana'          0.752      89    89  satisfactory    moon           The first syllable (/bə/) sounded least like the example.
+butterfly  correct         0.624      98    98  mastered        butterfly      -
+butterfly  vowel error     0.659      96    96  mastered        butterfly      -
+
+figure: docs/demo/rabbit_comparison.png
