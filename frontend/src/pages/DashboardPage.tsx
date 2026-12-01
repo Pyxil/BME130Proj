@@ -1,3 +1,5 @@
+import monkey from "../assets/monkey.svg";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
 import { Link, useNavigate } from "react-router-dom";
@@ -57,15 +59,15 @@ export default function DashboardPage() {
   if (data.total_attempts === 0) {
     return (
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold">Your progress</h1>
-        <Alert title="Nothing to show yet">Practise a few words and your progress will appear here. <Link className="font-bold underline" to="/practice">Start practising</Link></Alert>
+        <WoodlandHeading companion={monkey} title="Your progress" description="See the words and sounds you’ve been practising." />
+        <Alert title="Your first practice">Practise a few words and your progress will appear here. <Link className="font-bold underline" to="/practice">Start practising</Link></Alert>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Your progress</h1>
+      <WoodlandHeading companion={monkey} title="Your progress" description="See the words and sounds you’ve been practising." />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Average accuracy" value={data.average_score != null ? `${Math.round(data.average_score)}` : "–"} sub="out of 100, scored attempts" />
         <StatTile label="Words completed" value={String(data.words_completed)} sub={`${data.words_mastered} mastered`} />
@@ -132,7 +134,7 @@ export default function DashboardPage() {
         </Card>
 
         <Card aria-labelledby="mis-h">
-          <h2 id="mis-h" className="text-xl font-bold">Most frequently mispronounced sounds</h2>
+          <h2 id="mis-h" className="text-xl font-bold">Sounds to practise next</h2>
           {data.most_mispronounced.length === 0 ? <p className="mt-2">No sound has been flagged yet. 👏</p> : (
             <ul className="mt-3 space-y-3">
               {data.most_mispronounced.map((s) => (

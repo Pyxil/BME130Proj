@@ -1,3 +1,5 @@
+import frog from "../assets/frog.svg";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { Card } from "../components/ui";
 import { api } from "../services/endpoints";
@@ -114,8 +116,19 @@ export default function AboutPage() {
   const signal = !eng || eng.name === "signal-analysis";
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">How your pronunciation is scored</h1>
-      {signal ? <SignalHow /> : <PhonemeHow />}
+      <WoodlandHeading companion={frog} title="How your pronunciation is scored"
+        description="Listen to an example, say the word, and see how the sounds match." />
+      <Card>
+        <ol className="grid gap-6 sm:grid-cols-3">
+          <li><h2 className="text-xl font-bold">1. Say the word</h2><p>Find a quiet spot. If the app can’t hear you clearly, it will ask you to try again.</p></li>
+          <li><h2 className="text-xl font-bold">2. Compare sounds</h2><p>The app listens for the sounds in the word and works out which parts matched.</p></li>
+          <li><h2 className="text-xl font-bold">3. Try a tip</h2><p>Read your feedback. You can try the same word again or move on.</p></li>
+        </ol>
+      </Card>
+      <details>
+        <summary className="cursor-pointer py-3 font-semibold text-brand-800 dark:text-brand-200">See how scoring works</summary>
+        {signal ? <SignalHow /> : <PhonemeHow />}
+      </details>
       <Card className="space-y-2">
         <h2 className="text-xl font-bold">How accurate is it?</h2>
         {signal ? <SignalAccuracy v={eng?.validation} /> : <PhonemeAccuracy />}
