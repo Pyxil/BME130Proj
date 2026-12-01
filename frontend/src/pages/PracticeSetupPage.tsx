@@ -5,14 +5,14 @@ import { ApiError } from "../services/api";
 import { api } from "../services/endpoints";
 import type { PhonemeOption, SessionMode, SessionSummary } from "../types";
 
-const MODES: { mode: SessionMode; title: string; text: string; icon: string }[] = [
-  { mode: "adaptive", title: "Smart practice", text: "Picks words with the sounds you find hardest. Recommended.", icon: "🎯" },
-  { mode: "random", title: "Random words", text: "A mix of words from every level.", icon: "🎲" },
-  { mode: "easy", title: "Easy words", text: "Short, simple words to warm up.", icon: "🌱" },
-  { mode: "medium", title: "Medium words", text: "Clusters, R, L, S and TH sounds.", icon: "🌿" },
-  { mode: "hard", title: "Difficult words", text: "Long words and tricky clusters.", icon: "🏔" },
-  { mode: "phoneme", title: "One sound", text: "Choose a specific sound to practise.", icon: "🔤" },
-  { mode: "missed", title: "Words to improve", text: "Words you haven't mastered yet.", icon: "↻" },
+const MODES: { mode: SessionMode; title: string; text: string }[] = [
+  { mode: "adaptive", title: "Smart practice", text: "Picks words with the sounds you find hardest. Recommended." },
+  { mode: "random", title: "Random words", text: "A mix of words from every level." },
+  { mode: "easy", title: "Easy words", text: "Short, simple words to warm up." },
+  { mode: "medium", title: "Medium words", text: "Clusters, R, L, S and TH sounds." },
+  { mode: "hard", title: "Difficult words", text: "Long words and tricky clusters." },
+  { mode: "phoneme", title: "One sound", text: "Choose a specific sound to practise." },
+  { mode: "missed", title: "Words to improve", text: "Words you haven't mastered yet." },
 ];
 
 export default function PracticeSetupPage() {
@@ -46,7 +46,7 @@ export default function PracticeSetupPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">Practise your pronunciation</h1>
+        <h1 className="studio-heading">Practise your pronunciation</h1>
         <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">Listen to a word, say it, and get feedback on every sound.</p>
       </div>
       {active && (
@@ -66,7 +66,7 @@ export default function PracticeSetupPage() {
                 className={`flex cursor-pointer gap-3 rounded-xl p-4 ring-2 transition ${mode === m.mode ? "bg-brand-50 ring-brand-600 dark:bg-brand-900/40" : "ring-slate-200 hover:ring-brand-300 dark:ring-slate-700"}`}>
                 <input type="radio" name="mode" value={m.mode} checked={mode === m.mode} onChange={() => setMode(m.mode)} className="mt-1.5 h-5 w-5 accent-brand-700" />
                 <span>
-                  <span className="block text-lg font-bold"><span aria-hidden="true">{m.icon} </span>{m.title}</span>
+                  <span className="block text-lg font-bold">{m.title}</span>
                   <span className="text-slate-600 dark:text-slate-400">{m.text}</span>
                 </span>
               </label>
