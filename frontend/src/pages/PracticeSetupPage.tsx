@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import rabbit from "../assets/rabbit.svg";
-import owl from "../assets/owl.svg";
+import fox from "../assets/fox.svg";
 import { Alert, Button, Card } from "../components/ui";
 import { ApiError } from "../services/api";
 import { api } from "../services/endpoints";
@@ -52,10 +51,7 @@ export default function PracticeSetupPage() {
           <h1 className="studio-heading">Practise your pronunciation</h1>
           <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">Choose some words. Listen, then give them a try.</p>
         </div>
-        <div aria-hidden="true" className="flex shrink-0 items-end">
-          <img src={rabbit} alt="" width="72" height="72" className="size-14 sm:size-[72px]" />
-          <img src={owl} alt="" width="60" height="60" className="-ml-2 size-12 sm:size-[60px]" />
-        </div>
+        <img src={fox} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
       </div>
       {active && (
         <Alert kind="info" title="You have a session in progress">

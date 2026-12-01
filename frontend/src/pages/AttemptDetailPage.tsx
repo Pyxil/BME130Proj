@@ -1,3 +1,4 @@
+import cat from "../assets/cat.svg";
 import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -44,7 +45,7 @@ export default function AttemptDetailPage() {
   return (
     <div className="space-y-6">
       <Link to="/history" className="font-bold text-brand-800 underline dark:text-brand-200">← Back to history</Link>
-      <WoodlandHeading title={<>“{a.word}” · attempt {attempt.attempt_number}</>}
+      <WoodlandHeading companion={cat} title={<>“{a.word}” · attempt {attempt.attempt_number}</>}
         description={new Date(attempt.created_at).toLocaleString()} />
       <Card className="space-y-4">
         <div className="flex flex-wrap gap-3">

@@ -1,3 +1,4 @@
+import elephant from "../assets/elephant.svg";
 import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
@@ -17,7 +18,7 @@ export default function HistoryPage() {
   if (!data) return <Spinner label="Loading history…" />;
   return (
     <div className="space-y-6">
-      <WoodlandHeading title="Your attempts" description="Pick a word to see how it went." />
+      <WoodlandHeading companion={elephant} title="Your attempts" description="Pick a word to see how it went." />
       {data.items.length === 0 ? (
         <Alert>Your words will appear here after you practise. <Link className="font-bold underline" to="/practice">Start practising</Link>.</Alert>
       ) : (

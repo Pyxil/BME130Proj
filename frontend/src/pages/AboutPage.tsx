@@ -1,3 +1,4 @@
+import frog from "../assets/frog.svg";
 import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { Card } from "../components/ui";
@@ -115,7 +116,7 @@ export default function AboutPage() {
   const signal = !eng || eng.name === "signal-analysis";
   return (
     <div className="space-y-6">
-      <WoodlandHeading title="How your pronunciation is scored"
+      <WoodlandHeading companion={frog} title="How your pronunciation is scored"
         description="Listen to an example, say the word, and see how the sounds match." />
       <Card>
         <ol className="grid gap-6 sm:grid-cols-3">

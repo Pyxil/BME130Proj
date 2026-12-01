@@ -1,3 +1,4 @@
+import lion from "../assets/lion.svg";
 import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
@@ -24,7 +25,7 @@ export function SessionSummaryView({ session, onNew }: { session: SessionOut; on
   const summary = `You practised ${session.words_attempted} of ${session.total_words} ${words}.`;
   return (
     <Card className="space-y-6">
-      <WoodlandHeading title="Session complete" companion="rabbit"
+      <WoodlandHeading companion={lion} title="Session complete"
         description={mastered > 0 ? `${summary} You mastered ${mastered}!` : summary} />
       <div className="flex flex-col items-center gap-4 text-center">
         <ScoreRing score={session.average_score != null ? Math.round(session.average_score) : null} label="Average best score" />

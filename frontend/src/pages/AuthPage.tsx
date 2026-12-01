@@ -1,3 +1,5 @@
+import bear from "../assets/bear.svg";
+import chick from "../assets/chick.svg";
 import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -33,7 +35,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <WoodlandHeading title={mode === "login" ? "Welcome back" : "Create your account"}
-        companion={mode === "login" ? "rabbit" : "owl"}
+        companion={mode === "login" ? bear : chick}
         description={mode === "login" ? "Sign in to practise your words." : "Save your practice so you can come back to it."} />
       <Card>
         <form onSubmit={(e) => void submit(e)} className="space-y-4" noValidate>
