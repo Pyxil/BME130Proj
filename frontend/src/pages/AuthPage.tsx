@@ -1,3 +1,4 @@
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Alert, Button, Card } from "../components/ui";
@@ -30,11 +31,10 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
 
   const input = "mt-1 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg dark:border-slate-700 dark:bg-slate-900";
   return (
-    <div className="mx-auto max-w-md space-y-6">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
-        <p className="mt-2 text-slate-700 dark:text-slate-300">Practise words, hear examples and track your progress.</p>
-      </div>
+    <div className="mx-auto max-w-xl space-y-6">
+      <WoodlandHeading title={mode === "login" ? "Welcome back" : "Create your account"}
+        companion={mode === "login" ? "rabbit" : "owl"}
+        description={mode === "login" ? "Sign in to practise your words." : "Save your practice so you can come back to it."} />
       <Card>
         <form onSubmit={(e) => void submit(e)} className="space-y-4" noValidate>
           {mode === "register" && (

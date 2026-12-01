@@ -1,3 +1,4 @@
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
 import { useNavigate } from "react-router-dom";
@@ -19,14 +20,14 @@ export function SessionSummaryView({ session, onNew }: { session: SessionOut; on
     }
   };
   const mastered = session.words.filter((w) => w.status === "mastered").length;
+  const words = session.total_words === 1 ? "word" : "words";
+  const summary = `You practised ${session.words_attempted} of ${session.total_words} ${words}.`;
   return (
     <Card className="space-y-6">
+      <WoodlandHeading title="Session complete" companion="rabbit"
+        description={mastered > 0 ? `${summary} You mastered ${mastered}!` : summary} />
       <div className="flex flex-col items-center gap-4 text-center">
-        <h1 className="text-3xl font-bold">Session complete 🎉</h1>
         <ScoreRing score={session.average_score != null ? Math.round(session.average_score) : null} label="Average best score" />
-        <p className="text-lg">
-          You practised {session.words_attempted} of {session.total_words} words and mastered {mastered}.
-        </p>
       </div>
       <ul className="divide-y divide-slate-100 dark:divide-slate-800">
         {session.words.map((w) => (

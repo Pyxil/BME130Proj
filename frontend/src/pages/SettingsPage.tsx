@@ -1,3 +1,4 @@
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Alert, Button, Card } from "../components/ui";
@@ -41,7 +42,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Settings</h1>
+      <WoodlandHeading title="Settings" description="Choose how examples sound and manage your recordings." />
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       <Card className="space-y-5">
         <h2 className="text-xl font-bold">Profile</h2>

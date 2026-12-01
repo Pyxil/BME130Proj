@@ -1,3 +1,4 @@
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ResultsPanel } from "../components/ResultsPanel";
@@ -43,8 +44,8 @@ export default function AttemptDetailPage() {
   return (
     <div className="space-y-6">
       <Link to="/history" className="font-bold text-brand-800 underline dark:text-brand-200">← Back to history</Link>
-      <h1 className="text-3xl font-bold">“{a.word}” · attempt {attempt.attempt_number}</h1>
-      <p className="text-slate-600 dark:text-slate-400">{new Date(attempt.created_at).toLocaleString()}</p>
+      <WoodlandHeading title={<>“{a.word}” · attempt {attempt.attempt_number}</>}
+        description={new Date(attempt.created_at).toLocaleString()} />
       <Card className="space-y-4">
         <div className="flex flex-wrap gap-3">
           <Button variant="secondary" onClick={() => reference.play(attempt.word_id, a.word, user?.preferred_accent ?? "us")}>🔊 Example</Button>
