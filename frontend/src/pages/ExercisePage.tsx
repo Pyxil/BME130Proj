@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import rabbit from "../assets/rabbit.svg";
+import owl from "../assets/owl.svg";
 import { RecordButton } from "../components/RecordButton";
 import { ResultsPanel } from "../components/ResultsPanel";
 import { Alert, Badge, Button, Card, Spinner } from "../components/ui";
@@ -141,7 +143,7 @@ export default function ExercisePage() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section className="studio-player">
-          <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#c3cdbe]">Reference pronunciation</p>
+          <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#c3cdbe]">Listen to the word</p>
           <WordCard word={word} />
           <div className="flex flex-wrap items-center gap-3">
             <button className="studio-replay" onClick={() => hear(false)} aria-keyshortcuts="h">
@@ -154,14 +156,17 @@ export default function ExercisePage() {
         </section>
         {phase !== "results" && (
           <section className="min-w-0 space-y-5 rounded-2xl border border-brand-200 p-6 dark:border-brand-800 sm:p-8">
-            <h2 className="font-display text-4xl">Your recording</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-4xl">Your turn</h2>
+              <img src={rabbit} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
+            </div>
             <RecordButton state={recorder.state} disabled={phase === "analyzing"}
               onStart={() => void recorder.start()} onStop={recorder.stop} />
             <Waveform analyser={recorder.analyser} active={recording} />
             <p className="text-center text-slate-700 dark:text-slate-300" aria-live="polite">
               {recorder.state === "requesting" && "Waiting for microphone permission…"}
               {recording && `Recording… say "${word.word}" (${seconds}s). Recording stops automatically when you pause.`}
-              {recorder.state === "idle" && phase === "ready" && "Press Record, wait a moment, then say the word."}
+              {recorder.state === "idle" && phase === "ready" && "When you’re ready, press Record. Then say the word out loud."}
             </p>
             {recorder.error && <Alert kind="error" title="Microphone problem">{recorder.error}</Alert>}
             {analyzeError && <Alert kind="error" title="Analysis failed">{analyzeError}</Alert>}
@@ -172,7 +177,10 @@ export default function ExercisePage() {
         )}
         {phase === "results" && attempt && (
           <section className="min-w-0 space-y-5 self-start p-4 sm:p-8">
-            <h2 className="font-display text-4xl">Review your attempt</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-4xl">Listen back</h2>
+              <img src={owl} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 {recorder.recording && (

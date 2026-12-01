@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import rabbit from "../assets/rabbit.svg";
+import owl from "../assets/owl.svg";
 import { Alert, Button, Card } from "../components/ui";
 import { ApiError } from "../services/api";
 import { api } from "../services/endpoints";
 import type { PhonemeOption, SessionMode, SessionSummary } from "../types";
 
 const MODES: { mode: SessionMode; title: string; text: string }[] = [
-  { mode: "adaptive", title: "Smart practice", text: "Picks words with the sounds you find hardest. Recommended." },
+  { mode: "adaptive", title: "Smart practice", text: "Practise the sounds you’re still learning." },
   { mode: "random", title: "Random words", text: "A mix of words from every level." },
   { mode: "easy", title: "Easy words", text: "Short, simple words to warm up." },
-  { mode: "medium", title: "Medium words", text: "Clusters, R, L, S and TH sounds." },
-  { mode: "hard", title: "Difficult words", text: "Long words and tricky clusters." },
+  { mode: "medium", title: "Medium words", text: "Try words with R, L, S and TH sounds." },
+  { mode: "hard", title: "Difficult words", text: "Try longer words and sounds that go together." },
   { mode: "phoneme", title: "One sound", text: "Choose a specific sound to practise." },
-  { mode: "missed", title: "Words to improve", text: "Words you haven't mastered yet." },
+  { mode: "missed", title: "Words to improve", text: "Have another go at words from earlier." },
 ];
 
 export default function PracticeSetupPage() {
@@ -45,9 +47,15 @@ export default function PracticeSetupPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="studio-heading">Practise your pronunciation</h1>
-        <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">Listen to a word, say it, and get feedback on every sound.</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="studio-heading">Practise your pronunciation</h1>
+          <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">Choose some words. Listen, then give them a try.</p>
+        </div>
+        <div aria-hidden="true" className="flex shrink-0 items-end">
+          <img src={rabbit} alt="" width="72" height="72" className="size-14 sm:size-[72px]" />
+          <img src={owl} alt="" width="60" height="60" className="-ml-2 size-12 sm:size-[60px]" />
+        </div>
       </div>
       {active && (
         <Alert kind="info" title="You have a session in progress">
