@@ -10,7 +10,7 @@ Contract changes (OpenAPI, `AnalysisResult`, `FeedbackResponse`) must be listed 
   longer shift slightly after the first restart; cache writes are atomic and the cache is versioned (old
   standards are regenerated once).
 - `scripts/calibrate_signal.py` is reproducible: the test voices' random variation comes from a fixed seed.
-  Recalibrated: word identification 80% (top 3: 90%), common mistakes AUC 0.75, named in 50%.
+  Recalibrated on all 141 words: word identification 80% (top 3: 90%), common mistakes AUC 0.75, named in 49%.
 
 ## [0.3.0] - 2026-12-03
 

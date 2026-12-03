@@ -1,96 +1,96 @@
 {
-  "fitted_on": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-24",
+  "fitted_on": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03",
   "method": "Anchored on correct recordings: median -> 95, worst 10% -> 85 (see scripts/calibrate_signal.py)",
   "distance": {
-    "midpoint": 0.9094,
-    "scale": 0.0754
+    "midpoint": 0.8989,
+    "scale": 0.0722
   },
   "part": {
-    "midpoint": 1.1284,
-    "scale": 0.1488
+    "midpoint": 1.1175,
+    "scale": 0.1454
   },
   "loudness": {
-    "low": 0.7403,
-    "high": 0.9716
+    "low": 0.7578,
+    "high": 0.9719
   },
   "pitch": {
-    "good": 5.346,
-    "bad": 35.799
+    "good": 5.431,
+    "bad": 35.079
   },
   "mistake": {
-    "midpoint": 0.0347,
-    "scale": 0.0131
+    "midpoint": 0.0355,
+    "scale": 0.0136
   },
   "validation": {
-    "correct_recordings": 675,
-    "error_recordings": 948,
+    "correct_recordings": 705,
+    "error_recordings": 992,
     "unusable_skipped": 0,
-    "words": 135,
-    "identification_top1": 0.8,
-    "identification_top3": 0.901,
-    "identification_top1_without_syllable_penalty": 0.79,
-    "auc_correct_vs_error": 0.706,
-    "auc_correct_vs_covered": 0.753,
-    "auc_correct_vs_uncovered": 0.568,
-    "mistake_named_covered": 0.5,
-    "mistake_named_uncovered": 0.082,
-    "mistake_false_alarm_correct": 0.05,
+    "words": 141,
+    "identification_top1": 0.801,
+    "identification_top3": 0.899,
+    "identification_top1_without_syllable_penalty": 0.791,
+    "auc_correct_vs_error": 0.702,
+    "auc_correct_vs_covered": 0.748,
+    "auc_correct_vs_uncovered": 0.57,
+    "mistake_named_covered": 0.489,
+    "mistake_named_uncovered": 0.085,
+    "mistake_false_alarm_correct": 0.051,
     "median_score_correct": 93.0,
-    "median_score_error": 86.0,
+    "median_score_error": 87.0,
     "ratings_correct": {
-      "mastered": 0.671,
-      "satisfactory": 0.265,
-      "needs_practice": 0.064,
+      "mastered": 0.674,
+      "satisfactory": 0.264,
+      "needs_practice": 0.062,
       "inconclusive": 0.0
     },
     "ratings_error": {
-      "mastered": 0.346,
-      "satisfactory": 0.379,
-      "needs_practice": 0.275,
+      "mastered": 0.357,
+      "satisfactory": 0.378,
+      "needs_practice": 0.265,
       "inconclusive": 0.0
     },
-    "error_part_flagged": 0.251,
+    "error_part_flagged": 0.254,
     "by_error_type": {
       "cluster reduction (covered)": {
-        "n": 52,
-        "median_score": 69.0,
-        "auc_vs_correct": 0.829,
-        "part_flagged": 0.5,
-        "mistake_named": 0.712
+        "n": 54,
+        "median_score": 76.0,
+        "auc_vs_correct": 0.799,
+        "part_flagged": 0.519,
+        "mistake_named": 0.685
       },
       "consonant substitution (covered)": {
-        "n": 232,
-        "median_score": 85.0,
-        "auc_vs_correct": 0.724,
+        "n": 244,
+        "median_score": 86.0,
+        "auc_vs_correct": 0.714,
         "part_flagged": 0.246,
-        "mistake_named": 0.435
+        "mistake_named": 0.414
       },
       "final consonant deletion (covered)": {
-        "n": 150,
+        "n": 154,
         "median_score": 69.0,
-        "auc_vs_correct": 0.904,
-        "part_flagged": 0.367,
-        "mistake_named": 0.76
+        "auc_vs_correct": 0.906,
+        "part_flagged": 0.383,
+        "mistake_named": 0.753
       },
       "other consonant substitution (uncovered)": {
-        "n": 208,
+        "n": 216,
         "median_score": 92.0,
-        "auc_vs_correct": 0.544,
-        "part_flagged": 0.245,
-        "mistake_named": 0.067
+        "auc_vs_correct": 0.542,
+        "part_flagged": 0.236,
+        "mistake_named": 0.069
       },
       "vowel change (covered)": {
-        "n": 270,
+        "n": 282,
         "median_score": 88.0,
-        "auc_vs_correct": 0.68,
-        "part_flagged": 0.089,
-        "mistake_named": 0.37
+        "auc_vs_correct": 0.681,
+        "part_flagged": 0.096,
+        "mistake_named": 0.372
       },
       "weak syllable deletion (uncovered)": {
-        "n": 36,
+        "n": 42,
         "median_score": 88.5,
-        "auc_vs_correct": 0.709,
-        "part_flagged": 0.694,
+        "auc_vs_correct": 0.715,
+        "part_flagged": 0.643,
         "mistake_named": 0.167
       }
     }
