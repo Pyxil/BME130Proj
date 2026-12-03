@@ -71,7 +71,7 @@ class CTCPhonemeEngine(PhonemeEngine):
         canonical = self.units_for(arpabet)
         cand_labels = CANDIDATE_LABELS
         cand_units = [self._units[c] for c in cand_labels]
-        # accepted realisations: context rules + tokenisation alternates of the same phone
+        # accepted realizations: context rules + tokenization alternates of the same phone
         accepted: dict[int, list[tuple[int, ...]]] = {}
         extra_cands: list[tuple[int, ...]] = []
         extra_labels: list[str] = []

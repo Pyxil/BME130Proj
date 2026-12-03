@@ -18,7 +18,7 @@ git push -u origin HEAD              # open a draft PR and fill in the template
 
 - Python: ruff (`ruff check --fix`), type hints, docstrings on public functions; 120-char lines.
 - TypeScript/React: ESLint + strict TypeScript; functional components and hooks; Tailwind utility classes;
-  accessible markup (labels, roles, keyboard support, visible focus, colour never the only signal).
+  accessible markup (labels, roles, keyboard support, visible focus, color never the only signal).
 - Keep modules loosely coupled: the speech and AI packages must not import the backend.
 
 ## Rules that protect users

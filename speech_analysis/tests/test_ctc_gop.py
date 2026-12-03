@@ -78,7 +78,7 @@ def test_gop_high_for_correct_low_for_substitution():
     V = 6  # 0 blank, 1..5 phones
     canonical = [1, 2, 3]
     correct = _peaky([0, 1, 1, 0, 2, 0, 3, 3, 0], V)
-    wrong = _peaky([0, 1, 1, 0, 4, 0, 3, 3, 0], V)  # phone 2 realised as 4
+    wrong = _peaky([0, 1, 1, 0, 4, 0, 3, 3, 0], V)  # phone 2 realized as 4
     cand = list(range(1, V))
     good = ctc_gop(correct, canonical, cand, BLANK)
     bad = ctc_gop(wrong, canonical, cand, BLANK)
@@ -102,7 +102,7 @@ def test_gop_detects_deletion():
 def test_accepted_variant_is_not_penalised():
     V = 6
     canonical = [1, 2, 3]
-    variant = _peaky([0, 1, 0, 5, 5, 0, 3, 0], V)  # 2 realised as accepted allophone 5
+    variant = _peaky([0, 1, 0, 5, 5, 0, 3, 0], V)  # 2 realized as accepted allophone 5
     res = ctc_gop(variant, canonical, list(range(1, V)), BLANK, accepted={1: [5]})
     pos = res.positions[1]
     assert pos.posterior < 0.05  # strict canonical posterior is low...

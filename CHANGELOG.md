@@ -3,13 +3,28 @@
 All notable changes are documented here (format: [Keep a Changelog](https://keepachangelog.com)).
 Contract changes (OpenAPI, `AnalysisResult`, `FeedbackResponse`) must be listed under **Contract**.
 
+## [0.3.0] - 2026-12-03
+
+### Added
+- Test protocol: a "Test protocol" practice mode presents a fixed list of 13 words in a fixed order
+  (`data/test_protocol.json`): rabbit, bicycle, think, three, espresso, specific, cinnamon, spaghetti,
+  ferrari, library, rural, vanilla, pronunciation. New words: bicycle, three, espresso (the common
+  "expresso" is not accepted), cinnamon, ferrari, vanilla (141 words in total).
+
+### Changed
+- American spelling everywhere (practice/practicing, analyze, normalize, recognize, color, center,
+  license ...), in the app, API messages, code and docs.
+
+### Contract
+- `SessionMode` gains `protocol` (additive).
+
 ## [0.2.0] - 2026-11-11
 
 ### Added
 - Signals-and-systems scoring engine, now the default (`speech_analysis/signal_analysis`): high-pass and
   pre-emphasis filters, windowed FFT, short-time energy, zero-crossing rate, spectral centroid, band
-  energies, MFCCs with cepstral mean/variance normalisation, pitch by autocorrelation; dynamic time warping
-  against standard recordings with vocal tract length normalisation; similarity per syllable (or start /
+  energies, MFCCs with cepstral mean/variance normalization, pitch by autocorrelation; dynamic time warping
+  against standard recordings with vocal tract length normalization; similarity per syllable (or start /
   vowel / end); minimal-pair standards for common mistakes ("wabbit"); word identification by template
   matching against every practice word. No speech-recognition model is used.
 - Results screen: part-by-part chips, a loudness chart of the recording against the standard, the common

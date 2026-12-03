@@ -1,14 +1,14 @@
-"""Acoustic similarity to reference pronunciations via DTW on normalised MFCCs.
+"""Acoustic similarity to reference pronunciations via DTW on normalized MFCCs.
 
 This is a *supplementary* signal (20% by default).  Raw DTW distance is not a
 validated pronunciation score: it is sensitive to speaker, microphone and the
 synthetic nature of TTS references.  Mitigations:
 
-* per-utterance cepstral mean/variance normalisation (removes channel and
+* per-utterance cepstral mean/variance normalization (removes channel and
   loudness effects);
 * c0 (energy) dropped;
 * a small search over linear frequency-warp factors (vocal tract length
-  normalisation), so children's and adults' voices can match a reference;
+  normalization), so children's and adults' voices can match a reference;
 * several reference voices (male/female, US/UK); the best match is used.
 
 The DTW cost is mapped to [0, 1] with a logistic curve whose parameters are

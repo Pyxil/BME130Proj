@@ -7,13 +7,14 @@ import { api } from "../services/endpoints";
 import type { PhonemeOption, SessionMode, SessionSummary } from "../types";
 
 const MODES: { mode: SessionMode; title: string; text: string }[] = [
-  { mode: "adaptive", title: "Smart practice", text: "Practise the sounds you’re still learning." },
+  { mode: "adaptive", title: "Smart practice", text: "Practice the sounds you’re still learning." },
   { mode: "random", title: "Random words", text: "A mix of words from every level." },
   { mode: "easy", title: "Easy words", text: "Short, simple words to warm up." },
   { mode: "medium", title: "Medium words", text: "Try words with R, L, S and TH sounds." },
   { mode: "hard", title: "Difficult words", text: "Try longer words and sounds that go together." },
-  { mode: "phoneme", title: "One sound", text: "Choose a specific sound to practise." },
+  { mode: "phoneme", title: "One sound", text: "Choose a specific sound to practice." },
   { mode: "missed", title: "Words to improve", text: "Have another go at words from earlier." },
+  { mode: "protocol", title: "Test protocol", text: "The 13 test words, always in the same order." },
 ];
 
 export default function PracticeSetupPage() {
@@ -48,7 +49,7 @@ export default function PracticeSetupPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="studio-heading">Practise your pronunciation</h1>
+          <h1 className="studio-heading">Practice your pronunciation</h1>
           <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">Choose some words. Listen, then give them a try.</p>
         </div>
         <img src={fox} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
@@ -63,7 +64,7 @@ export default function PracticeSetupPage() {
       )}
       <Card>
         <fieldset>
-          <legend className="text-xl font-bold">1. Choose what to practise</legend>
+          <legend className="text-xl font-bold">1. Choose what to practice</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {MODES.map((m) => (
               <label key={m.mode}
@@ -79,7 +80,7 @@ export default function PracticeSetupPage() {
         </fieldset>
         {mode === "phoneme" && (
           <div className="mt-5">
-            <label htmlFor="phoneme" className="block font-bold">Sound to practise</label>
+            <label htmlFor="phoneme" className="block font-bold">Sound to practice</label>
             <select id="phoneme" value={phoneme} onChange={(e) => setPhoneme(e.target.value)}
               className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg sm:w-96 dark:border-slate-700 dark:bg-slate-900">
               {phonemes.map((p) => (
@@ -88,7 +89,7 @@ export default function PracticeSetupPage() {
             </select>
           </div>
         )}
-        <fieldset className="mt-6">
+        {mode !== "protocol" && <fieldset className="mt-6">
           <legend className="text-xl font-bold">2. How many words?</legend>
           <div className="mt-3 flex gap-3">
             {[5, 10, 20].map((n) => (
@@ -98,10 +99,10 @@ export default function PracticeSetupPage() {
               </label>
             ))}
           </div>
-        </fieldset>
+        </fieldset>}
         {error && <div className="mt-4"><Alert kind="error">{error}</Alert></div>}
         <div className="mt-6">
-          <Button size="lg" onClick={() => void start()} disabled={busy}>{busy ? "Preparing…" : "Start practising →"}</Button>
+          <Button size="lg" onClick={() => void start()} disabled={busy}>{busy ? "Preparing…" : "Start practicing →"}</Button>
         </div>
       </Card>
     </div>

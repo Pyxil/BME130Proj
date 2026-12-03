@@ -64,7 +64,7 @@ def segment(f: SignalFeatures, arpabet: list[str]) -> list[Part]:
         groups = [(g, lab) for g, lab in ((onset, "the start of the word"), (vowel, "the vowel"),
                                           (coda, "the end of the word")) if g]
         edges = _proportional(start, end, [_weight(g) for g, _ in groups])
-        if nuclei and len(groups) > 1:  # centre the vowel part on the vowel-band energy peak
+        if nuclei and len(groups) > 1:  # center the vowel part on the vowel-band energy peak
             peak = max(nuclei, key=lambda p: f.vowel_db[p])
             k = next(i for i, (g, _) in enumerate(groups) if g is vowel)
             half = max(1, (edges[k + 1] - edges[k]) // 2)

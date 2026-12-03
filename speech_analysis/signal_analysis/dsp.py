@@ -9,7 +9,7 @@ can be followed step by step::
     frames -> short-time energy, zero-crossing rate
     frames -> autocorrelation (computed with the FFT) -> pitch (F0)
 
-Conventions: 16 kHz mono float signals; analysis frames are centred every
+Conventions: 16 kHz mono float signals; analysis frames are centerd every
 10 ms (``HOP``), so every feature below shares one time axis.
 """
 
@@ -65,9 +65,9 @@ def pre_emphasis(x: np.ndarray, a: float = 0.97) -> np.ndarray:
 
 # ------------------------------------------------------------------ framing
 def frame_signal(x: np.ndarray, frame_len: int = FRAME, hop: int = HOP) -> np.ndarray:
-    """Overlapping frames (one per row), centred every ``hop`` samples.
+    """Overlapping frames (one per row), centerd every ``hop`` samples.
 
-    Frame ``i`` is centred on sample ``i * hop``: the signal is zero-padded by
+    Frame ``i`` is centerd on sample ``i * hop``: the signal is zero-padded by
     half a frame at each end, so frames of different lengths share one time axis.
     """
     x = np.asarray(x, dtype=np.float64)
@@ -89,7 +89,7 @@ def short_time_energy_db(frames: np.ndarray) -> np.ndarray:
 
 
 def zero_crossing_rate(frames: np.ndarray) -> np.ndarray:
-    """Fraction of neighbouring samples that change sign.
+    """Fraction of neighboring samples that change sign.
 
     Noise-like fricatives (/s/, /f/) cross zero very often; voiced sounds, whose
     energy sits at low frequencies, cross rarely.
@@ -107,7 +107,7 @@ def power_spectrum(frames: np.ndarray, n_fft: int = N_FFT) -> np.ndarray:
     """``|FFT|^2`` of each Hamming-windowed frame, shape (frames, n_fft/2 + 1).
 
     Multiplying by a window before the FFT tapers the frame edges, which
-    reduces spectral leakage (energy smearing into neighbouring bins).
+    reduces spectral leakage (energy smearing into neighboring bins).
     """
     w = np.hamming(frames.shape[1])
     X = np.fft.rfft(frames * w, n=n_fft, axis=1)
@@ -115,7 +115,7 @@ def power_spectrum(frames: np.ndarray, n_fft: int = N_FFT) -> np.ndarray:
 
 
 def spectral_centroid(P: np.ndarray, freqs: np.ndarray) -> np.ndarray:
-    """Centre of mass of each frame's spectrum (Hz): high for hissy sounds, low for vowels."""
+    """Center of mass of each frame's spectrum (Hz): high for hissy sounds, low for vowels."""
     return (P @ freqs) / (P.sum(axis=1) + 1e-12)
 
 
@@ -139,17 +139,17 @@ def mel_filterbank(sr: int = SR, n_fft: int = N_FFT, n_mels: int = 40, fmin: flo
 
     The mel scale is roughly linear below 1 kHz and logarithmic above, like the
     ear's frequency resolution. ``alpha`` warps the frequency axis (vocal tract
-    length normalisation): the filters see the spectrum ``P(alpha f)``, so
+    length normalization): the filters see the spectrum ``P(alpha f)``, so
     ``alpha > 1`` maps a shorter vocal tract's higher formants (a child's
-    voice) down towards an adult's.
+    voice) down toward an adult's.
     """
     edges = mel_to_hz(np.linspace(hz_to_mel(fmin), hz_to_mel(fmax), n_mels + 2))
     f = fft_freqs(sr, n_fft) / alpha  # evaluating filters at f/alpha == filtering P(alpha f)
     fb = np.zeros((n_mels, f.size))
     for m in range(n_mels):
-        lo, centre, hi = edges[m], edges[m + 1], edges[m + 2]
-        rising = (f - lo) / (centre - lo)
-        falling = (hi - f) / (hi - centre)
+        lo, center, hi = edges[m], edges[m + 1], edges[m + 2]
+        rising = (f - lo) / (center - lo)
+        falling = (hi - f) / (hi - center)
         fb[m] = np.maximum(0.0, np.minimum(rising, falling))
     return fb
 
@@ -204,10 +204,10 @@ def autocorrelation_pitch(x: np.ndarray, sr: int = SR, hop: int = HOP, frame_len
     ``r[k] = sum_n x[n] x[n+k]`` that peaks at lag ``k = T``. ``r`` is computed
     with the FFT (Wiener-Khinchin theorem: the autocorrelation is the inverse
     FFT of the power spectrum; zero-padding to twice the frame length avoids
-    circular wrap-around). It is normalised by ``r[0]`` and by the window's own
+    circular wrap-around). It is normalized by ``r[0]`` and by the window's own
     autocorrelation, so a perfectly periodic frame scores 1.
 
-    A frame is voiced when its normalised peak exceeds ``threshold`` and it is
+    A frame is voiced when its normalized peak exceeds ``threshold`` and it is
     within ``silence_db`` of the loudest frame. Returns ``(f0_hz, peak)`` with
     NaN for unvoiced frames.
     """

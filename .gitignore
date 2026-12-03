@@ -31,7 +31,7 @@ data/recordings/
 /recordings/
 *.webm
 
-# --- Playwright / test artefacts
+# --- Playwright / test artifacts
 playwright-report/
 test-results/
 

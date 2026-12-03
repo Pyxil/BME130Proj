@@ -595,7 +595,7 @@ export interface components {
             score?: number | null;
             /**
              * Weight
-             * @description Configured weight (renormalised over available components).
+             * @description Configured weight (renormalized over available components).
              */
             weight: number;
         };
@@ -788,7 +788,7 @@ export interface components {
         PhonemeScore: {
             /**
              * Accepted Variant
-             * @description Accepted allophone/accent realisation that explained the audio better, if any.
+             * @description Accepted allophone/accent realization that explained the audio better, if any.
              */
             accepted_variant?: string | null;
             /**
@@ -986,7 +986,7 @@ export interface components {
              * @default adaptive
              * @enum {string}
              */
-            mode: "adaptive" | "random" | "easy" | "medium" | "hard" | "phoneme" | "missed";
+            mode: "adaptive" | "random" | "easy" | "medium" | "hard" | "phoneme" | "missed" | "protocol";
             /**
              * Phoneme
              * @description IPA symbol for mode='phoneme'
@@ -994,6 +994,7 @@ export interface components {
             phoneme?: string | null;
             /**
              * Size
+             * @description Number of words (ignored for mode='protocol', which uses the fixed list)
              * @default 10
              */
             size: number;
@@ -1008,7 +1009,7 @@ export interface components {
             current_index: number;
             /**
              * Focus Phonemes
-             * @description Sounds the adaptive planner is prioritising.
+             * @description Sounds the adaptive planner is prioritizing.
              */
             focus_phonemes?: string[];
             /** Id */
@@ -1017,7 +1018,7 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "adaptive" | "random" | "easy" | "medium" | "hard" | "phoneme" | "missed";
+            mode: "adaptive" | "random" | "easy" | "medium" | "hard" | "phoneme" | "missed" | "protocol";
             /**
              * Started At
              * Format: date-time
@@ -1051,7 +1052,7 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "adaptive" | "random" | "easy" | "medium" | "hard" | "phoneme" | "missed";
+            mode: "adaptive" | "random" | "easy" | "medium" | "hard" | "phoneme" | "missed" | "protocol";
             /**
              * Started At
              * Format: date-time

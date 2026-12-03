@@ -55,7 +55,7 @@ async function recordAndWait(page, label) {
   await page.screenshot({ path: path.join(SHOTS, `${label}-recording.png`) });
   await page.getByRole("heading", { name: /Pronunciation score: \d+\/100/ }).or(page.getByText("Please record again"))
     .waitFor({ timeout: 45000 });
-  await page.getByText(/Writing personalised tips/).waitFor({ state: "detached", timeout: 30000 }).catch(() => {});
+  await page.getByText(/Writing personalized tips/).waitFor({ state: "detached", timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(400);
 }
 
@@ -69,7 +69,7 @@ async function recordAndWait(page, label) {
   // --- Word 1: correct pronunciation
   let { browser, page } = await browserWithMic(fakeMic(w1), token);
   await page.goto(`${APP}/practice`);
-  await page.getByRole("heading", { name: "Practise your pronunciation" }).waitFor();
+  await page.getByRole("heading", { name: "Practice your pronunciation" }).waitFor();
   await page.screenshot({ path: path.join(SHOTS, "01-practice-setup.png"), fullPage: true });
   // The example audio is prefetched when the word appears, so playback starts inside the click.
   const audioResp = page.waitForResponse((r) => r.url().includes("/audio") && r.status() === 200);

@@ -1,9 +1,9 @@
 """Compare a recording with one standard: DTW alignment, then measures along the alignment.
 
 1. Alignment. Dynamic time warping finds the frame-to-frame alignment that
-   minimises the spectral (MFCC) distance, so speaking faster or slower is not
-   penalised as a different sound. A small search over frequency-warp factors
-   (vocal tract length normalisation) lets a child's or an adult's voice match.
+   minimizes the spectral (MFCC) distance, so speaking faster or slower is not
+   penalized as a different sound. A small search over frequency-warp factors
+   (vocal tract length normalization) lets a child's or an adult's voice match.
 2. Measures along the aligned path:
    * spectral distance - mean MFCC distance between aligned frames (which sounds);
    * loudness contour - correlation of the energy envelopes (rhythm, stress);

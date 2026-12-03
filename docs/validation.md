@@ -132,7 +132,7 @@ calibration makes scores for unreliable phones more lenient automatically.
 Known model limitation: Allosaurus works on 8 kHz features, so cues above 4 kHz
 (important for /s/ vs. /θ/) are weakened.
 
-## Pipeline behaviour on controlled recordings
+## Pipeline behavior on controlled recordings
 
 `speech_analysis/tests/test_pipeline_fixtures.py` runs the full pipeline on
 committed synthetic recordings (Piper TTS with controlled phoneme errors):
@@ -152,7 +152,7 @@ two runs with different planned words: "road" 99 (mastered) and "mirror" with r-
 "orange" 97 (mastered) and "giraffe" with r->w 78 (satisfactory). The /r/ -> /w/ substitution was flagged
 in both error cases.
 
-**Caveat:** synthetic speech tests behaviour, not accuracy on real people.
+**Caveat:** synthetic speech tests behavior, not accuracy on real people.
 
 ## Acoustic similarity (DTW)
 
@@ -177,5 +177,5 @@ python scripts/evaluate_speechocean762.py --data /data/so762 --split train --lim
 python scripts/evaluate_speechocean762.py --data /data/so762 --split test --save-raw test.npz --report docs/validation_results.json
 python scripts/fit_calibration.py --train train.npz --test test.npz \
     --out speech_analysis/calibration/allosaurus-eng2102.json --report docs/validation_results.json
-pytest -m model   # fixture behaviour
+pytest -m model   # fixture behavior
 ```

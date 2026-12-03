@@ -1,7 +1,7 @@
 import type { PhonemeScore } from "../types";
 import { STATUS_STYLE as STATUS } from "./format";
 
-/** One chip per expected sound, coloured by status, with the score and likely substitute. */
+/** One chip per expected sound, colored by status, with the score and likely substitute. */
 export function PhonemeBreakdown({ phonemes }: { phonemes: PhonemeScore[] }) {
   return (
     <ol className="flex flex-wrap gap-2" aria-label="Score for each sound">
@@ -20,7 +20,7 @@ export function PhonemeBreakdown({ phonemes }: { phonemes: PhonemeScore[] }) {
               </div>
             )}
             {p.accepted_variant && !p.likely_realization && (
-              <div className="mt-1 text-xs opacity-80" title="An accepted accent or allophone variant was recognised">
+              <div className="mt-1 text-xs opacity-80" title="An accepted accent or allophone variant was recognized">
                 ✓ variant <span className="ipa">/{p.accepted_variant}/</span>
               </div>
             )}

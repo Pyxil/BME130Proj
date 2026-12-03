@@ -1,4 +1,4 @@
-"""Energy-based speech detection, quality gate, trimming and normalisation."""
+"""Energy-based speech detection, quality gate, trimming and normalization."""
 
 from __future__ import annotations
 
@@ -90,9 +90,9 @@ def detect_speech(y: np.ndarray, sr: int) -> SpeechRegion | None:
 
 @dataclass
 class PreparedAudio:
-    """Result of preprocessing: trimmed, normalised audio plus a quality report."""
+    """Result of preprocessing: trimmed, normalized audio plus a quality report."""
 
-    audio: np.ndarray  # trimmed + normalised speech (80 ms padding) for DTW / timing
+    audio: np.ndarray  # trimmed + normalized speech (80 ms padding) for DTW / timing
     sr: int
     raw: np.ndarray
     quality: QualityReport
@@ -102,7 +102,7 @@ class PreparedAudio:
 
 
 def prepare_audio(y: np.ndarray, sr: int, thresholds: QualityThresholds | None = None) -> PreparedAudio:
-    """Quality-check, trim leading/trailing silence and normalise a recording."""
+    """Quality-check, trim leading/trailing silence and normalize a recording."""
     t = thresholds or QualityThresholds()
     y = np.asarray(y, dtype=np.float32)
     y = y - float(np.mean(y)) if y.size else y  # remove DC offset
@@ -156,7 +156,7 @@ def prepare_audio(y: np.ndarray, sr: int, thresholds: QualityThresholds | None =
     if mask[-n_edge:].any() and region.frame_db[-n_edge:].max() > region.threshold_db + 3.0:
         issues.append(QualityIssue(code="truncated_end", message="The end of the word may have been cut off. Keep recording until you have finished speaking.", blocking=True))
 
-    # Normalise: 95th percentile frame level -> -20 dBFS, peak-limited.
+    # Normalize: 95th percentile frame level -> -20 dBFS, peak-limited.
     seg_db = frame_rms_db(seg, sr)
     level = float(np.percentile(seg_db, 95)) if seg_db.size else -20.0
     gain = 10 ** ((-20.0 - level) / 20.0)

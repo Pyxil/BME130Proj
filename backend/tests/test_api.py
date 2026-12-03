@@ -95,8 +95,8 @@ def test_stateless_feedback_endpoint(client, auth):
     assert fb.status_code == 200 and fb.json()["recommendations"]
 
 
-def test_adaptive_session_prioritises_weak_sounds(client, auth):
-    # practise /r/ words: the fake marks the first phoneme as poor every time
+def test_adaptive_session_prioritizes_weak_sounds(client, auth):
+    # practice /r/ words: the fake marks the first phoneme as poor every time
     r_words = [w for w in client.get("/api/words", params={"phoneme": "r"}).json()["items"] if w["phonemes"][0] == "r"]
     for w in r_words[:4]:
         upload(client, auth, w["id"])
@@ -112,6 +112,14 @@ def test_phoneme_and_missed_modes(client, auth):
     bad = client.post("/api/sessions", json={"mode": "phoneme", "phoneme": "x", "size": 5}, headers=auth)
     assert bad.status_code == 422
     assert client.post("/api/sessions", json={"mode": "missed", "size": 5}, headers=auth).status_code == 201
+
+
+def test_protocol_mode_uses_the_fixed_word_list_in_order(client, auth):
+    from backend.services.adaptive import protocol_words
+
+    s = client.post("/api/sessions", json={"mode": "protocol"}, headers=auth).json()
+    assert [item["word"]["word"].lower() for item in s["words"]] == protocol_words()
+    assert s["total_words"] == 13
 
 
 # -------------------------------------------------------------------- uploads

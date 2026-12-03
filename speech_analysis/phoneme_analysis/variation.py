@@ -1,11 +1,11 @@
 """Accepted pronunciation variation (accent and allophone tolerance).
 
-Two mechanisms keep valid accents from being penalised:
+Two mechanisms keep valid accents from being penalized:
 
 1. **Whole-word variants** in the word database (General American, CMUdict
    alternates, British RP).  Every variant is scored and the best-explained
    one is used.
-2. **Context rules** below, applied per phone.  If an accepted realisation
+2. **Context rules** below, applied per phone.  If an accepted realization
    explains the audio better than the canonical phone, the phone counts as
    correct and the result notes which variant was accepted.
 
@@ -35,7 +35,7 @@ def label_for(phone: str) -> str:
 
 
 def accepted_alternatives(arpabet: list[str], i: int) -> list[str]:
-    """Candidate labels accepted as correct realisations of ``arpabet[i]`` in context."""
+    """Candidate labels accepted as correct realizations of ``arpabet[i]`` in context."""
     phone = arpabet[i]
     base, stress = split_stress(phone)
     prev_p = arpabet[i - 1] if i > 0 else None

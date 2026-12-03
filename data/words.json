@@ -4,7 +4,7 @@
   "sources": {
     "us_pronunciations": "CMU Pronouncing Dictionary (BSD-2-Clause) with manual overrides",
     "gb_pronunciations": "espeak-ng en-gb phonemizer (converted to ARPAbet), with manual overrides",
-    "reference_audio": "Human recording in data/reference_audio/<word>.wav if present, otherwise neural TTS (Piper) synthesised from each variant's phonemes, otherwise espeak-ng/browser TTS."
+    "reference_audio": "Human recording in data/reference_audio/<word>.wav if present, otherwise neural TTS (Piper) synthesized from each variant's phonemes, otherwise espeak-ng/browser TTS."
   },
   "words": [
     {
@@ -5090,7 +5090,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -7391,7 +7391,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -7729,7 +7729,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -7841,7 +7841,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -9608,7 +9608,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "diphthong",
@@ -10106,7 +10106,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -10400,7 +10400,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -10538,7 +10538,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -11139,7 +11139,7 @@
           "phonemes": [
             "ɜr"
           ],
-          "description": "R-coloured vowel /ɜr/"
+          "description": "R-colored vowel /ɜr/"
         },
         {
           "type": "target_sound",
@@ -12873,7 +12873,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "stressed_vowel",
@@ -12893,7 +12893,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -13045,7 +13045,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -13247,7 +13247,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -13463,7 +13463,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -14048,7 +14048,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -14197,7 +14197,7 @@
           "phonemes": [
             "ɜr"
           ],
-          "description": "R-coloured vowel /ɜr/"
+          "description": "R-colored vowel /ɜr/"
         },
         {
           "type": "diphthong",
@@ -14393,7 +14393,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -14625,7 +14625,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -15337,7 +15337,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -15958,7 +15958,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -17180,7 +17180,7 @@
           "phonemes": [
             "ər"
           ],
-          "description": "R-coloured vowel /ər/"
+          "description": "R-colored vowel /ər/"
         },
         {
           "type": "target_sound",
@@ -17568,6 +17568,789 @@
         }
       ],
       "notes": null
+    },
+    {
+      "id": 136,
+      "word": "bicycle",
+      "ipa": "/ˈbaɪsɪkəl/",
+      "phonemes": [
+        "b",
+        "aɪ",
+        "s",
+        "ɪ",
+        "k",
+        "ə",
+        "l"
+      ],
+      "arpabet": [
+        "B",
+        "AY1",
+        "S",
+        "IH0",
+        "K",
+        "AH0",
+        "L"
+      ],
+      "syllables": 3,
+      "syllable_breakdown": [
+        [
+          "b",
+          "aɪ"
+        ],
+        [
+          "s",
+          "ɪ"
+        ],
+        [
+          "k",
+          "ə",
+          "l"
+        ]
+      ],
+      "stress_pattern": [
+        1,
+        0,
+        0
+      ],
+      "difficulty": "medium",
+      "category": "multisyllabic",
+      "category_label": "Multisyllabic words",
+      "target_sounds": [
+        "b",
+        "s",
+        "k",
+        "l"
+      ],
+      "evaluation_features": [
+        {
+          "type": "initial_consonant",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "b"
+          ],
+          "description": "Word-initial consonant /b/"
+        },
+        {
+          "type": "final_consonant",
+          "positions": [
+            6
+          ],
+          "phonemes": [
+            "l"
+          ],
+          "description": "Word-final consonant /l/"
+        },
+        {
+          "type": "stressed_vowel",
+          "positions": [
+            1
+          ],
+          "phonemes": [
+            "aɪ"
+          ],
+          "description": "Stressed vowel /aɪ/"
+        },
+        {
+          "type": "diphthong",
+          "positions": [
+            1
+          ],
+          "phonemes": [
+            "aɪ"
+          ],
+          "description": "Diphthong /aɪ/ (gliding vowel)"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "b"
+          ],
+          "description": "Target sound /b/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            2
+          ],
+          "phonemes": [
+            "s"
+          ],
+          "description": "Target sound /s/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            4
+          ],
+          "phonemes": [
+            "k"
+          ],
+          "description": "Target sound /k/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            6
+          ],
+          "phonemes": [
+            "l"
+          ],
+          "description": "Target sound /l/"
+        },
+        {
+          "type": "syllables",
+          "positions": [],
+          "phonemes": [],
+          "value": 3,
+          "description": "3 syllables, stress on the 1st syllable"
+        }
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "accent": "General American",
+          "arpabet": [
+            "B",
+            "AY1",
+            "S",
+            "IH0",
+            "K",
+            "AH0",
+            "L"
+          ],
+          "ipa": "/ˈbaɪsɪkəl/"
+        }
+      ],
+      "notes": "test protocol word"
+    },
+    {
+      "id": 137,
+      "word": "three",
+      "ipa": "/θri/",
+      "phonemes": [
+        "θ",
+        "r",
+        "i"
+      ],
+      "arpabet": [
+        "TH",
+        "R",
+        "IY1"
+      ],
+      "syllables": 1,
+      "syllable_breakdown": [
+        [
+          "θ",
+          "r",
+          "i"
+        ]
+      ],
+      "stress_pattern": [
+        1
+      ],
+      "difficulty": "medium",
+      "category": "th_sound",
+      "category_label": "TH sounds",
+      "target_sounds": [
+        "θ",
+        "r"
+      ],
+      "evaluation_features": [
+        {
+          "type": "initial_cluster",
+          "positions": [
+            0,
+            1
+          ],
+          "phonemes": [
+            "θ",
+            "r"
+          ],
+          "description": "Word-initial cluster /θr/"
+        },
+        {
+          "type": "stressed_vowel",
+          "positions": [
+            2
+          ],
+          "phonemes": [
+            "i"
+          ],
+          "description": "Stressed vowel /i/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "θ"
+          ],
+          "description": "Target sound /θ/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            1
+          ],
+          "phonemes": [
+            "r"
+          ],
+          "description": "Target sound /r/"
+        },
+        {
+          "type": "syllables",
+          "positions": [],
+          "phonemes": [],
+          "value": 1,
+          "description": "1 syllable"
+        }
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "accent": "General American",
+          "arpabet": [
+            "TH",
+            "R",
+            "IY1"
+          ],
+          "ipa": "/θri/"
+        }
+      ],
+      "notes": "test protocol word; th + r cluster"
+    },
+    {
+      "id": 138,
+      "word": "espresso",
+      "ipa": "/ɛˈsprɛsoʊ/",
+      "phonemes": [
+        "ɛ",
+        "s",
+        "p",
+        "r",
+        "ɛ",
+        "s",
+        "oʊ"
+      ],
+      "arpabet": [
+        "EH0",
+        "S",
+        "P",
+        "R",
+        "EH1",
+        "S",
+        "OW0"
+      ],
+      "syllables": 3,
+      "syllable_breakdown": [
+        [
+          "ɛ"
+        ],
+        [
+          "s",
+          "p",
+          "r",
+          "ɛ"
+        ],
+        [
+          "s",
+          "oʊ"
+        ]
+      ],
+      "stress_pattern": [
+        0,
+        1,
+        0
+      ],
+      "difficulty": "hard",
+      "category": "clusters",
+      "category_label": "Consonant clusters",
+      "target_sounds": [
+        "s",
+        "p",
+        "r"
+      ],
+      "evaluation_features": [
+        {
+          "type": "medial_cluster",
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "phonemes": [
+            "s",
+            "p",
+            "r"
+          ],
+          "description": "Consonant sequence /spr/ between syllables"
+        },
+        {
+          "type": "stressed_vowel",
+          "positions": [
+            4
+          ],
+          "phonemes": [
+            "ɛ"
+          ],
+          "description": "Stressed vowel /ɛ/"
+        },
+        {
+          "type": "diphthong",
+          "positions": [
+            6
+          ],
+          "phonemes": [
+            "oʊ"
+          ],
+          "description": "Diphthong /oʊ/ (gliding vowel)"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            1,
+            5
+          ],
+          "phonemes": [
+            "s"
+          ],
+          "description": "Target sound /s/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            2
+          ],
+          "phonemes": [
+            "p"
+          ],
+          "description": "Target sound /p/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            3
+          ],
+          "phonemes": [
+            "r"
+          ],
+          "description": "Target sound /r/"
+        },
+        {
+          "type": "syllables",
+          "positions": [],
+          "phonemes": [],
+          "value": 3,
+          "description": "3 syllables, stress on the 2nd syllable"
+        }
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "accent": "General American",
+          "arpabet": [
+            "EH0",
+            "S",
+            "P",
+            "R",
+            "EH1",
+            "S",
+            "OW0"
+          ],
+          "ipa": "/ɛˈsprɛsoʊ/"
+        }
+      ],
+      "notes": "test protocol word; 'expresso' (added k) is a common mistake and is not accepted"
+    },
+    {
+      "id": 139,
+      "word": "cinnamon",
+      "ipa": "/ˈsɪnəmən/",
+      "phonemes": [
+        "s",
+        "ɪ",
+        "n",
+        "ə",
+        "m",
+        "ə",
+        "n"
+      ],
+      "arpabet": [
+        "S",
+        "IH1",
+        "N",
+        "AH0",
+        "M",
+        "AH0",
+        "N"
+      ],
+      "syllables": 3,
+      "syllable_breakdown": [
+        [
+          "s",
+          "ɪ"
+        ],
+        [
+          "n",
+          "ə"
+        ],
+        [
+          "m",
+          "ə",
+          "n"
+        ]
+      ],
+      "stress_pattern": [
+        1,
+        0,
+        0
+      ],
+      "difficulty": "hard",
+      "category": "multisyllabic",
+      "category_label": "Multisyllabic words",
+      "target_sounds": [
+        "s",
+        "n",
+        "m"
+      ],
+      "evaluation_features": [
+        {
+          "type": "initial_consonant",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "s"
+          ],
+          "description": "Word-initial consonant /s/"
+        },
+        {
+          "type": "final_consonant",
+          "positions": [
+            6
+          ],
+          "phonemes": [
+            "n"
+          ],
+          "description": "Word-final consonant /n/"
+        },
+        {
+          "type": "stressed_vowel",
+          "positions": [
+            1
+          ],
+          "phonemes": [
+            "ɪ"
+          ],
+          "description": "Stressed vowel /ɪ/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "s"
+          ],
+          "description": "Target sound /s/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            2,
+            6
+          ],
+          "phonemes": [
+            "n"
+          ],
+          "description": "Target sound /n/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            4
+          ],
+          "phonemes": [
+            "m"
+          ],
+          "description": "Target sound /m/"
+        },
+        {
+          "type": "syllables",
+          "positions": [],
+          "phonemes": [],
+          "value": 3,
+          "description": "3 syllables, stress on the 1st syllable"
+        }
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "accent": "General American",
+          "arpabet": [
+            "S",
+            "IH1",
+            "N",
+            "AH0",
+            "M",
+            "AH0",
+            "N"
+          ],
+          "ipa": "/ˈsɪnəmən/"
+        }
+      ],
+      "notes": "test protocol word"
+    },
+    {
+      "id": 140,
+      "word": "ferrari",
+      "ipa": "/fərˈɑri/",
+      "phonemes": [
+        "f",
+        "ər",
+        "ɑ",
+        "r",
+        "i"
+      ],
+      "arpabet": [
+        "F",
+        "ER0",
+        "AA1",
+        "R",
+        "IY0"
+      ],
+      "syllables": 3,
+      "syllable_breakdown": [
+        [
+          "f",
+          "ər"
+        ],
+        [
+          "ɑ"
+        ],
+        [
+          "r",
+          "i"
+        ]
+      ],
+      "stress_pattern": [
+        0,
+        1,
+        0
+      ],
+      "difficulty": "hard",
+      "category": "r_sound",
+      "category_label": "R sounds",
+      "target_sounds": [
+        "f",
+        "r"
+      ],
+      "evaluation_features": [
+        {
+          "type": "initial_consonant",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "f"
+          ],
+          "description": "Word-initial consonant /f/"
+        },
+        {
+          "type": "r_colored_vowel",
+          "positions": [
+            1
+          ],
+          "phonemes": [
+            "ər"
+          ],
+          "description": "R-colored vowel /ər/"
+        },
+        {
+          "type": "stressed_vowel",
+          "positions": [
+            2
+          ],
+          "phonemes": [
+            "ɑ"
+          ],
+          "description": "Stressed vowel /ɑ/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "f"
+          ],
+          "description": "Target sound /f/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            3
+          ],
+          "phonemes": [
+            "r"
+          ],
+          "description": "Target sound /r/"
+        },
+        {
+          "type": "syllables",
+          "positions": [],
+          "phonemes": [],
+          "value": 3,
+          "description": "3 syllables, stress on the 2nd syllable"
+        }
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "accent": "General American",
+          "arpabet": [
+            "F",
+            "ER0",
+            "AA1",
+            "R",
+            "IY0"
+          ],
+          "ipa": "/fərˈɑri/"
+        },
+        {
+          "id": "us-2",
+          "accent": "General American (alternate)",
+          "arpabet": [
+            "F",
+            "AH0",
+            "R",
+            "AA1",
+            "R",
+            "IY0"
+          ],
+          "ipa": "/fəˈrɑri/"
+        }
+      ],
+      "notes": "test protocol word"
+    },
+    {
+      "id": 141,
+      "word": "vanilla",
+      "ipa": "/vəˈnɪlə/",
+      "phonemes": [
+        "v",
+        "ə",
+        "n",
+        "ɪ",
+        "l",
+        "ə"
+      ],
+      "arpabet": [
+        "V",
+        "AH0",
+        "N",
+        "IH1",
+        "L",
+        "AH0"
+      ],
+      "syllables": 3,
+      "syllable_breakdown": [
+        [
+          "v",
+          "ə"
+        ],
+        [
+          "n",
+          "ɪ"
+        ],
+        [
+          "l",
+          "ə"
+        ]
+      ],
+      "stress_pattern": [
+        0,
+        1,
+        0
+      ],
+      "difficulty": "medium",
+      "category": "multisyllabic",
+      "category_label": "Multisyllabic words",
+      "target_sounds": [
+        "v",
+        "l"
+      ],
+      "evaluation_features": [
+        {
+          "type": "initial_consonant",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "v"
+          ],
+          "description": "Word-initial consonant /v/"
+        },
+        {
+          "type": "stressed_vowel",
+          "positions": [
+            3
+          ],
+          "phonemes": [
+            "ɪ"
+          ],
+          "description": "Stressed vowel /ɪ/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            0
+          ],
+          "phonemes": [
+            "v"
+          ],
+          "description": "Target sound /v/"
+        },
+        {
+          "type": "target_sound",
+          "positions": [
+            4
+          ],
+          "phonemes": [
+            "l"
+          ],
+          "description": "Target sound /l/"
+        },
+        {
+          "type": "syllables",
+          "positions": [],
+          "phonemes": [],
+          "value": 3,
+          "description": "3 syllables, stress on the 2nd syllable"
+        }
+      ],
+      "variants": [
+        {
+          "id": "us",
+          "accent": "General American",
+          "arpabet": [
+            "V",
+            "AH0",
+            "N",
+            "IH1",
+            "L",
+            "AH0"
+          ],
+          "ipa": "/vəˈnɪlə/"
+        }
+      ],
+      "notes": "test protocol word"
     }
   ]
 }

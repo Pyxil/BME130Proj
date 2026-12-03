@@ -12,7 +12,7 @@ from ai_feedback.contracts import FeedbackResponse
 from speech_analysis.contracts import AnalysisResult
 
 _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-SessionMode = Literal["adaptive", "random", "easy", "medium", "hard", "phoneme", "missed"]
+SessionMode = Literal["adaptive", "random", "easy", "medium", "hard", "phoneme", "missed", "protocol"]
 
 
 class ErrorResponse(BaseModel):
@@ -124,7 +124,7 @@ class PhonemeOption(BaseModel):
 class SessionCreate(BaseModel):
     mode: SessionMode = "adaptive"
     phoneme: str | None = Field(None, max_length=8, description="IPA symbol for mode='phoneme'")
-    size: int = Field(10, ge=3, le=30)
+    size: int = Field(10, ge=3, le=30, description="Number of words (ignored for mode='protocol', which uses the fixed list)")
 
 
 class SessionWordProgress(BaseModel):
@@ -149,7 +149,7 @@ class SessionOut(BaseModel):
     words_attempted: int
     average_score: float | None
     words: list[SessionWordProgress]
-    focus_phonemes: list[str] = Field(default_factory=list, description="Sounds the adaptive planner is prioritising.")
+    focus_phonemes: list[str] = Field(default_factory=list, description="Sounds the adaptive planner is prioritizing.")
 
 
 class SessionAdvance(BaseModel):

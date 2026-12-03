@@ -1,4 +1,4 @@
-# Replace the placeholder team handles with your organisation's GitHub teams.
+# Replace the placeholder team handles with your organization's GitHub teams.
 # Owners are requested as reviewers automatically.
 *                       @your-org/maintainers
 /frontend/              @your-org/frontend-team

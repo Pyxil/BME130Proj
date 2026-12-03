@@ -80,7 +80,7 @@ export default function SettingsPage() {
             <span className="block text-lg font-bold">Save my recordings</span>
             <span className="text-slate-700 dark:text-slate-300">
               Off by default. When on, your recordings are stored on the server so you can replay them in History.
-              When off, audio is analysed and then discarded; only scores are kept.
+              When off, audio is analyzed and then discarded; only scores are kept.
             </span>
           </span>
         </label>

@@ -3,7 +3,7 @@
 ``create_engine`` returns the first available engine for the configured name.
 ``"auto"`` prefers Allosaurus (validated on speechocean762) and returns
 ``None`` when no phoneme model is installed; the pipeline then runs in the
-clearly-labelled *acoustic baseline* mode without phoneme-level scores.
+clearly-labeled *acoustic baseline* mode without phoneme-level scores.
 """
 
 from __future__ import annotations

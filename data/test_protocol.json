@@ -1,0 +1,6 @@
+{
+  "name": "Pronunciation test protocol",
+  "description": "Fixed list of words, always presented in this order, used to test the app and compare results between people and sessions.",
+  "words": ["rabbit", "bicycle", "think", "three", "espresso", "specific", "cinnamon", "spaghetti", "ferrari",
+            "library", "rural", "vanilla", "pronunciation"]
+}

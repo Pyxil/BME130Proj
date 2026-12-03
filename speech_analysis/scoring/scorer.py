@@ -2,7 +2,7 @@
 
 Every number in the result is computed from the recording: phoneme scores
 come from the engine's GOP posteriors (calibrated against human ratings),
-issues are only raised from measured evidence, and nothing is randomised.
+issues are only raised from measured evidence, and nothing is randomized.
 """
 
 from __future__ import annotations
@@ -296,7 +296,7 @@ def build_result(ev: Evidence, cfg: AnalysisConfig, cal: PhoneCalibration | None
         return AnalysisResult(
             **common, status="inconclusive", needs_retry=True, overall_score=None, phoneme_scores=None,
             identified_issues=[], strengths=[],
-            retry_reason="We couldn't analyse this recording reliably. Please say the word once more, clearly, "
+            retry_reason="We couldn't analyze this recording reliably. Please say the word once more, clearly, "
                          "in a quiet place.")
     all_good = scores is None or all(s.status == "good" for s in scores)
     strong_error = bool(scores) and any(s.status in {"poor", "missing"} and (s.score or 0) < cfg.rating.strong_error_below

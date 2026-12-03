@@ -1,6 +1,6 @@
-"""Allosaurus phone recogniser as a CTC phoneme engine.
+"""Allosaurus phone recognizer as a CTC phoneme engine.
 
-Allosaurus (Li et al., ICASSP 2020; GPL-3.0) is a pretrained phone recogniser
+Allosaurus (Li et al., ICASSP 2020; GPL-3.0) is a pretrained phone recognizer
 trained on 2000+ hours across 12 languages.  ``eng2102`` is its English model
 with a 38-phone inventory.  Its frame-level CTC posteriors feed the
 substitution-aware GOP in :mod:`speech_analysis.phoneme_analysis.ctc_gop`.
@@ -23,7 +23,7 @@ import numpy as np
 from .base import EngineUnavailable
 from .ctc_engine import CTCPhonemeEngine
 
-# ARPAbet candidate label -> preferred Allosaurus unit(s) and accepted tokenisation alternates.
+# ARPAbet candidate label -> preferred Allosaurus unit(s) and accepted tokenization alternates.
 _UNITS: dict[str, list[list[str]]] = {
     "AA": [["ɑ"]], "AE": [["æ"]], "AH": [["ʌ"]], "AH0": [["ə"]], "AO": [["ɔ"]],
     "AW": [["a", "w"], ["a", "ʊ"]], "AY": [["a", "j"], ["a", "ɪ"]], "EH": [["ɛ"]],

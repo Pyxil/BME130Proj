@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 
 from ..contracts import FeedbackRequest, FeedbackResponse, Recommendation
-from ..knowledge import normalise_ipa
+from ..knowledge import normalize_ipa
 
 _SLASHED = re.compile(r"/([^/\s]{1,4})/")
 _DIAGNOSTIC = re.compile(
@@ -52,7 +52,7 @@ def allowed_symbols(req: FeedbackRequest) -> set[str]:
         syms.add(ch)
     if req.word:
         syms.update(req.word.get("phonemes") or [])
-    return {normalise_ipa(s) for s in syms if s}
+    return {normalize_ipa(s) for s in syms if s}
 
 
 def validate(req: FeedbackRequest, out: FeedbackResponse) -> tuple[FeedbackResponse, list[str]]:
@@ -61,7 +61,7 @@ def validate(req: FeedbackRequest, out: FeedbackResponse) -> tuple[FeedbackRespo
     allowed = allowed_symbols(req)
 
     def bad_symbols(text: str) -> list[str]:
-        return [s for s in _SLASHED.findall(text) if normalise_ipa(s) not in allowed]
+        return [s for s in _SLASHED.findall(text) if normalize_ipa(s) not in allowed]
 
     kept: list[Recommendation] = []
     for r in out.recommendations:
