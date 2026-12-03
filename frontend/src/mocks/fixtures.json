@@ -6010,7 +6010,7 @@
   "rabbit_r_as_w": {
    "analysis": {
     "contract_version": "1.1.0",
-    "analysis_id": "c790c51b-12bd-41f2-8922-0aa384453668",
+    "analysis_id": "90f0fee0-7030-4cf3-a4d4-5503eaf5cd23",
     "word": "rabbit",
     "word_id": 45,
     "status": "assessed",
@@ -6044,7 +6044,7 @@
     "components": [
      {
       "name": "spectral_similarity",
-      "score": 94.6,
+      "score": 94.5,
       "weight": 0.45,
       "available": true,
       "details": {
@@ -6052,18 +6052,18 @@
        "standard": "piper:en_GB-vctk-medium:3",
        "warp": 0.92,
        "standards_compared": 6,
-       "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
+       "calibration": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03",
        "score_cap": "a part of the word was far from the standard"
       }
      },
      {
       "name": "minimal_pair_contrast",
-      "score": 0.1,
+      "score": 0.2,
       "weight": 0.2,
       "available": true,
       "details": {
        "mistakes_checked": 3,
-       "highest_probability": 0.999
+       "highest_probability": 0.998
       }
      },
      {
@@ -6077,7 +6077,7 @@
      },
      {
       "name": "pitch_contour",
-      "score": 83.8,
+      "score": 84.6,
       "weight": 0.05,
       "available": true,
       "details": {
@@ -6111,7 +6111,7 @@
       }
      }
     ],
-    "acoustic_similarity": 0.9458,
+    "acoustic_similarity": 0.9452,
     "syllables": {
      "expected": 2,
      "detected_nuclei": 2,
@@ -6175,7 +6175,7 @@
        "phoneme": "r",
        "realized_as": "w",
        "position": 0,
-       "probability": 0.999
+       "probability": 0.998
       },
       {
        "description": "/ɛ/ instead of /æ/ in the first syllable",
@@ -6183,7 +6183,7 @@
        "phoneme": "æ",
        "realized_as": "ɛ",
        "position": 1,
-       "probability": 0.228
+       "probability": 0.218
       },
       {
        "description": "/t/ left out at the end of the word",
@@ -6511,7 +6511,7 @@
       "message": "The /r/ sound at the start of the word may have sounded more like /w/.",
       "evidence": {
        "method": "minimal-pair comparison",
-       "probability": 0.999,
+       "probability": 0.998,
        "contrast": 0.123
       }
      }
@@ -6540,10 +6540,10 @@
      "name": "signal-analysis",
      "model": null,
      "phoneme_level": false,
-     "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
+     "calibration": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03",
      "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds."
     },
-    "processing_ms": 11178,
+    "processing_ms": 908,
     "disclaimer": "Scores are automated estimates intended for practice feedback. They are not a clinical assessment or diagnosis and have not been clinically validated."
    },
    "feedback": {
@@ -6566,7 +6566,7 @@
   "butterfly_correct_us": {
    "analysis": {
     "contract_version": "1.1.0",
-    "analysis_id": "79ca060e-891e-4f58-96fb-40b9b0b3b511",
+    "analysis_id": "b8663e38-111e-4b81-960c-dd604e6e720b",
     "word": "butterfly",
     "word_id": 89,
     "status": "assessed",
@@ -6602,7 +6602,7 @@
     "components": [
      {
       "name": "spectral_similarity",
-      "score": 97.7,
+      "score": 97.8,
       "weight": 0.45,
       "available": true,
       "details": {
@@ -6610,22 +6610,22 @@
        "standard": "piper:en_US-libritts_r-medium:0",
        "warp": 0.92,
        "standards_compared": 6,
-       "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11"
+       "calibration": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03"
       }
      },
      {
       "name": "minimal_pair_contrast",
-      "score": 97.9,
+      "score": 97.6,
       "weight": 0.2,
       "available": true,
       "details": {
        "mistakes_checked": 3,
-       "highest_probability": 0.021
+       "highest_probability": 0.024
       }
      },
      {
       "name": "loudness_contour",
-      "score": 98.5,
+      "score": 98.2,
       "weight": 0.15,
       "available": true,
       "details": {
@@ -6634,7 +6634,7 @@
      },
      {
       "name": "pitch_contour",
-      "score": 93.9,
+      "score": 94.8,
       "weight": 0.05,
       "available": true,
       "details": {
@@ -6668,7 +6668,7 @@
       }
      }
     ],
-    "acoustic_similarity": 0.9775,
+    "acoustic_similarity": 0.9783,
     "syllables": {
      "expected": 3,
      "detected_nuclei": 2,
@@ -6747,7 +6747,7 @@
        "phoneme": "ʌ",
        "realized_as": "ɑ",
        "position": 1,
-       "probability": 0.004
+       "probability": 0.005
       },
       {
        "description": "/p/ instead of /f/ in the third syllable",
@@ -6755,7 +6755,7 @@
        "phoneme": "f",
        "realized_as": "p",
        "position": 4,
-       "probability": 0.001
+       "probability": 0.002
       },
       {
        "description": "/w/ instead of /l/ in the third syllable",
@@ -6763,7 +6763,7 @@
        "phoneme": "l",
        "realized_as": "w",
        "position": 5,
-       "probability": 0.021
+       "probability": 0.024
       }
      ],
      "closest_words": [
@@ -6773,15 +6773,15 @@
       },
       {
        "word": "rabbit",
-       "similarity": 61
+       "similarity": 58
       },
       {
        "word": "map",
-       "similarity": 32
+       "similarity": 28
       }
      ],
      "target_rank": 1,
-     "words_compared": 6,
+     "words_compared": 8,
      "curves": {
       "t": [
        0.0,
@@ -7182,10 +7182,10 @@
      "name": "signal-analysis",
      "model": null,
      "phoneme_level": false,
-     "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
+     "calibration": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03",
      "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds."
     },
-    "processing_ms": 742,
+    "processing_ms": 912,
     "disclaimer": "Scores are automated estimates intended for practice feedback. They are not a clinical assessment or diagnosis and have not been clinically validated."
    },
    "feedback": {
@@ -7202,7 +7202,7 @@
   "quality_noisy": {
    "analysis": {
     "contract_version": "1.1.0",
-    "analysis_id": "f3934cf0-d361-416d-9bbb-639d9c14fdab",
+    "analysis_id": "e29bb46f-6e3b-4858-88c8-475b8ab42d0f",
     "word": "rabbit",
     "word_id": 45,
     "status": "retry_required",
@@ -7248,7 +7248,7 @@
      "name": "signal-analysis",
      "model": null,
      "phoneme_level": false,
-     "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
+     "calibration": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03",
      "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds."
     },
     "processing_ms": 2,
@@ -7274,7 +7274,7 @@
    "name": "signal-analysis",
    "model": null,
    "phoneme_level": false,
-   "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
+   "calibration": "Piper voices not used as standards (705 correct recordings of 141 words), 2026-12-03",
    "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds.",
    "weights": {
     "spectral_similarity": 0.45,
@@ -7285,76 +7285,76 @@
     "temporal": 0.1
    },
    "validation": {
-    "correct_recordings": 675,
-    "error_recordings": 948,
+    "correct_recordings": 705,
+    "error_recordings": 992,
     "unusable_skipped": 0,
-    "words": 135,
-    "identification_top1": 0.776,
-    "identification_top3": 0.908,
-    "identification_top1_without_syllable_penalty": 0.779,
-    "auc_correct_vs_error": 0.719,
-    "auc_correct_vs_covered": 0.763,
-    "auc_correct_vs_uncovered": 0.593,
-    "mistake_named_covered": 0.526,
-    "mistake_named_uncovered": 0.086,
-    "mistake_false_alarm_correct": 0.05,
+    "words": 141,
+    "identification_top1": 0.801,
+    "identification_top3": 0.899,
+    "identification_top1_without_syllable_penalty": 0.791,
+    "auc_correct_vs_error": 0.702,
+    "auc_correct_vs_covered": 0.748,
+    "auc_correct_vs_uncovered": 0.57,
+    "mistake_named_covered": 0.489,
+    "mistake_named_uncovered": 0.085,
+    "mistake_false_alarm_correct": 0.051,
     "median_score_correct": 93.0,
-    "median_score_error": 86.0,
+    "median_score_error": 87.0,
     "ratings_correct": {
-     "mastered": 0.664,
-     "satisfactory": 0.28,
-     "needs_practice": 0.056,
+     "mastered": 0.674,
+     "satisfactory": 0.264,
+     "needs_practice": 0.062,
      "inconclusive": 0.0
     },
     "ratings_error": {
-     "mastered": 0.326,
-     "satisfactory": 0.39,
-     "needs_practice": 0.284,
+     "mastered": 0.357,
+     "satisfactory": 0.378,
+     "needs_practice": 0.265,
      "inconclusive": 0.0
     },
-    "error_part_flagged": 0.239,
+    "error_part_flagged": 0.254,
     "by_error_type": {
      "cluster reduction (covered)": {
-      "n": 52,
-      "median_score": 69.0,
-      "auc_vs_correct": 0.809,
-      "part_flagged": 0.462,
-      "mistake_named": 0.75
+      "n": 54,
+      "median_score": 76.0,
+      "auc_vs_correct": 0.799,
+      "part_flagged": 0.519,
+      "mistake_named": 0.685
      },
      "consonant substitution (covered)": {
-      "n": 232,
-      "median_score": 85.0,
-      "auc_vs_correct": 0.752,
+      "n": 244,
+      "median_score": 86.0,
+      "auc_vs_correct": 0.714,
       "part_flagged": 0.246,
-      "mistake_named": 0.483
+      "mistake_named": 0.414
      },
      "final consonant deletion (covered)": {
-      "n": 150,
+      "n": 154,
       "median_score": 69.0,
-      "auc_vs_correct": 0.903,
-      "part_flagged": 0.313,
-      "mistake_named": 0.767
+      "auc_vs_correct": 0.906,
+      "part_flagged": 0.383,
+      "mistake_named": 0.753
      },
      "other consonant substitution (uncovered)": {
-      "n": 208,
-      "median_score": 91.0,
-      "auc_vs_correct": 0.567,
-      "part_flagged": 0.226,
-      "mistake_named": 0.077
+      "n": 216,
+      "median_score": 92.0,
+      "auc_vs_correct": 0.542,
+      "part_flagged": 0.236,
+      "mistake_named": 0.069
      },
      "vowel change (covered)": {
-      "n": 270,
-      "median_score": 87.0,
-      "auc_vs_correct": 0.686,
+      "n": 282,
+      "median_score": 88.0,
+      "auc_vs_correct": 0.681,
       "part_flagged": 0.096,
-      "mistake_named": 0.385
+      "mistake_named": 0.372
      },
      "weak syllable deletion (uncovered)": {
-      "n": 36,
-      "median_score": 87.0,
-      "auc_vs_correct": 0.744,
-      "part_flagged": 0.722,
-      "mistake_named": 0.139
+      "n": 42,
+      "median_score": 88.5,
+      "auc_vs_correct": 0.715,
+      "part_flagged": 0.643,
+      "mistake_named": 0.167
      }
     }
    },
