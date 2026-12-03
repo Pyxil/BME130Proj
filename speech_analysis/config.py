@@ -66,7 +66,7 @@ class ConfidenceThresholds(BaseModel):
 
 
 class SignalWeights(BaseModel):
-    """Weights of the signal-comparison measures (renormalised over the available ones)."""
+    """Weights of the signal-comparison measures (renormalized over the available ones)."""
 
     spectral_similarity: float = 0.45
     minimal_pair_contrast: float = 0.20

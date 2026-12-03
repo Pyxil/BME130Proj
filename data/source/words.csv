@@ -134,3 +134,9 @@ triangle,hard,clusters,T R NG G L,,,
 scissors,hard,s_sound,S Z,,S IH1 Z AH0 Z,
 Wednesday,hard,multisyllabic,W N Z D,,,silent letters
 probably,hard,multisyllabic,P R B L,P R AA1 B AH0 B L IY0|P R AA1 B L IY0,,
+bicycle,medium,multisyllabic,B S K L,,,test protocol word
+three,medium,th_sound,TH R,,,test protocol word; th + r cluster
+espresso,hard,clusters,S P R,EH0 S P R EH1 S OW0,,test protocol word; 'expresso' (added k) is a common mistake and is not accepted
+cinnamon,hard,multisyllabic,S N M,,,test protocol word
+ferrari,hard,r_sound,F R,F ER0 AA1 R IY0|F AH0 R AA1 R IY0,,test protocol word
+vanilla,medium,multisyllabic,V L,,,test protocol word

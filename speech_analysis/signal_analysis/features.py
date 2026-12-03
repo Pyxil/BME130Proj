@@ -43,8 +43,8 @@ class SignalFeatures:
     bands_db: np.ndarray  # (frames, 4) band energies, see dsp.BANDS
     vowel_db: np.ndarray  # 300-2500 Hz energy, used to find syllable nuclei
     f0_hz: np.ndarray  # pitch, NaN where unvoiced
-    voicing: np.ndarray  # normalised autocorrelation peak (0..1)
-    power: np.ndarray = field(repr=False)  # pre-emphasised power spectrum (frames, bins)
+    voicing: np.ndarray  # normalized autocorrelation peak (0..1)
+    power: np.ndarray = field(repr=False)  # pre-emphasized power spectrum (frames, bins)
     _spectral: dict = field(default_factory=dict, repr=False)
 
     @property
@@ -54,7 +54,7 @@ class SignalFeatures:
     def spectral(self, alpha: float = 1.0) -> np.ndarray:
         """Per-frame feature vector used for alignment and spectral distance (cached per warp factor).
 
-        * MFCC c1..c12, mean/variance normalised (which sound; c0, the level, is dropped);
+        * MFCC c1..c12, mean/variance normalized (which sound; c0, the level, is dropped);
         * their deltas (how the sound is changing);
         * loudness relative to the loudest frame, in units of 10 dB, weighted x2, so a
           missing sound (silence where the standard has a hiss) counts as a difference.

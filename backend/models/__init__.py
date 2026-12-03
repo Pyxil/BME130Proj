@@ -112,7 +112,7 @@ class Attempt(Base):
 
 
 class AttemptPhoneme(Base):
-    """Per-phoneme results, denormalised for fast progress queries."""
+    """Per-phoneme results, denormalized for fast progress queries."""
 
     __tablename__ = "attempt_phonemes"
     __table_args__ = (Index("ix_attempt_phonemes_user_phoneme", "user_id", "phoneme"),)

@@ -70,7 +70,7 @@ def base(p: str) -> str:
 
 
 def make_errors(arpa: list[str]) -> list[tuple[str, str, list[str], int]]:
-    """(covered | uncovered, error type, realised ARPAbet, index of the changed sound) for a word."""
+    """(covered | uncovered, error type, realized ARPAbet, index of the changed sound) for a word."""
     out = []
     covered = mistakes_for(arpa)
     sub_ = next((m for m in covered if m.key.startswith("sub")), None)

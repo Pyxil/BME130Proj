@@ -1,4 +1,4 @@
-"""Audio decoding, quality assessment, silence trimming and normalisation."""
+"""Audio decoding, quality assessment, silence trimming and normalization."""
 
 from .io import AudioDecodeError, decode_audio, encode_wav
 from .preprocess import PreparedAudio, frame_rms_db, prepare_audio

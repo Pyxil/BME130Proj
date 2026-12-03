@@ -36,7 +36,7 @@ async def read_upload(upload: UploadFile, limit: int) -> bytes:
     if len(data) < 44:
         raise HTTPException(422, "Recording is empty")
     if not (data.startswith(_MAGIC) or data[4:8] == b"ftyp"):
-        raise HTTPException(415, "File is not a recognised audio format")
+        raise HTTPException(415, "File is not a recognized audio format")
     return data
 
 

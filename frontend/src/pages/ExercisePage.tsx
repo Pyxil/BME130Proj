@@ -171,7 +171,7 @@ export default function ExercisePage() {
             {recorder.error && <Alert kind="error" title="Microphone problem">{recorder.error}</Alert>}
             {analyzeError && <Alert kind="error" title="Analysis failed">{analyzeError}</Alert>}
             {phase === "analyzing" && (
-              <div className="flex justify-center"><Spinner label="Analysing your pronunciation…" /></div>
+              <div className="flex justify-center"><Spinner label="Analyzing your pronunciation…" /></div>
             )}
           </section>
         )}

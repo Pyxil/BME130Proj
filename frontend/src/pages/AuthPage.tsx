@@ -36,7 +36,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
     <div className="mx-auto max-w-xl space-y-6">
       <WoodlandHeading title={mode === "login" ? "Welcome back" : "Create your account"}
         companion={mode === "login" ? bear : chick}
-        description={mode === "login" ? "Sign in to practise your words." : "Save your practice so you can come back to it."} />
+        description={mode === "login" ? "Sign in to practice your words." : "Save your practice so you can come back to it."} />
       <Card>
         <form onSubmit={(e) => void submit(e)} className="space-y-4" noValidate>
           {mode === "register" && (

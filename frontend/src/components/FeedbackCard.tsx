@@ -15,7 +15,7 @@ export function FeedbackCard({ feedback, loading, error }: { feedback: FeedbackR
           </span>
         )}
       </div>
-      {loading && <div className="mt-3"><Spinner label="Writing personalised tips…" /></div>}
+      {loading && <div className="mt-3"><Spinner label="Writing personalized tips…" /></div>}
       {error && !loading && <p className="mt-3 text-rose-800 dark:text-rose-200">{error}</p>}
       {feedback && !loading && (
         <div className="mt-3 space-y-3 text-slate-800 dark:text-slate-100">

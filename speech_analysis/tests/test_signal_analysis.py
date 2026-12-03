@@ -97,10 +97,10 @@ def test_mel_filterbank_triangles_cover_the_band():
     assert fb.max() <= 1.0 + 1e-9 and np.all(fb.sum(axis=1) > 0)
 
 
-def test_cepstral_normalisation_cancels_a_microphone_filter():
-    """An LTI channel (here a strong tilt/resonance filter) barely changes the normalised features."""
+def test_cepstral_normalization_cancels_a_microphone_filter():
+    """An LTI channel (here a strong tilt/resonance filter) barely changes the normalized features."""
     x = fixture_audio("rabbit_correct.wav").astype(np.float64)
-    channel = lfilter([1.0, 0.6], [1.0, -0.5], x)  # a coloured "microphone"
+    channel = lfilter([1.0, 0.6], [1.0, -0.5], x)  # a colored "microphone"
     a, b, other = extract(x), extract(channel / np.max(np.abs(channel)) * 0.5), extract(fixture_audio("leaf_correct.wav"))
     same = align(a, b, warps=(1.0,))[2]
     different = align(a, other, warps=(1.0,))[2]
@@ -115,7 +115,7 @@ def test_dtw_absorbs_slower_speech():
     std = standard_from("rabbit_correct.wav", "rabbit")
     c_slow = compare(extract(slow), std)
     c_other = compare(extract(fixture_audio("leaf_correct.wav")), std)
-    assert c_slow.distance < 0.75 * c_other.distance  # the phase vocoder itself adds some spectral artefacts
+    assert c_slow.distance < 0.75 * c_other.distance  # the phase vocoder itself adds some spectral artifacts
     assert c_slow.rate_ratio > 1.15  # measured as slower (phase-vocoder tails lengthen it a little more)
 
 

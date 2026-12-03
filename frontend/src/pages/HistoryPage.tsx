@@ -20,7 +20,7 @@ export default function HistoryPage() {
     <div className="space-y-6">
       <WoodlandHeading companion={elephant} title="Your attempts" description="Pick a word to see how it went." />
       {data.items.length === 0 ? (
-        <Alert>Your words will appear here after you practise. <Link className="font-bold underline" to="/practice">Start practising</Link>.</Alert>
+        <Alert>Your words will appear here after you practice. <Link className="font-bold underline" to="/practice">Start practicing</Link>.</Alert>
       ) : (
         <Card className="relative overflow-x-auto p-0 sm:p-0">
           <table className="w-full text-left">

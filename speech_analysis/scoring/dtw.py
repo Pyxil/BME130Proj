@@ -1,4 +1,4 @@
-"""Dynamic Time Warping (vectorised along anti-diagonals, no compiled extensions)."""
+"""Dynamic Time Warping (vectorized along anti-diagonals, no compiled extensions)."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def dtw(X: np.ndarray, Y: np.ndarray, band: float = 0.35, C: np.ndarray | None =
     """Symmetric DTW with steps (1,0), (0,1), (1,1) and a Sakoe-Chiba style band.
 
     ``band`` is the maximum allowed deviation from the diagonal, as a fraction
-    of the normalised time axis; it prevents degenerate alignments.
+    of the normalized time axis; it prevents degenerate alignments.
     """
     C = pairwise_euclidean(X, Y) if C is None else C
     N, M = C.shape

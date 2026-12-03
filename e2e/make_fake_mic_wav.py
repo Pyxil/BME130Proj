@@ -4,7 +4,7 @@
     python e2e/make_fake_mic_wav.py rabbit out.wav                # correct pronunciation
     python e2e/make_fake_mic_wav.py rabbit out.wav --swap R:W     # controlled error ("wabbit")
 
-The file contains 1.0 s of room noise, the synthesised word (Piper TTS) and
+The file contains 1.0 s of room noise, the synthesized word (Piper TTS) and
 2.5 s of trailing noise so the recorder's silence auto-stop triggers.
 """
 

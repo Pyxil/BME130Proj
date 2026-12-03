@@ -2738,6 +2738,135 @@
     "b",
     "l"
    ]
+  },
+  {
+   "id": 136,
+   "word": "bicycle",
+   "ipa": "/ˈbaɪsɪkəl/",
+   "phonemes": [
+    "b",
+    "aɪ",
+    "s",
+    "ɪ",
+    "k",
+    "ə",
+    "l"
+   ],
+   "syllables": 3,
+   "difficulty": "medium",
+   "category": "multisyllabic",
+   "category_label": "Multisyllabic words",
+   "target_sounds": [
+    "b",
+    "s",
+    "k",
+    "l"
+   ]
+  },
+  {
+   "id": 137,
+   "word": "three",
+   "ipa": "/θri/",
+   "phonemes": [
+    "θ",
+    "r",
+    "i"
+   ],
+   "syllables": 1,
+   "difficulty": "medium",
+   "category": "th_sound",
+   "category_label": "TH sounds",
+   "target_sounds": [
+    "θ",
+    "r"
+   ]
+  },
+  {
+   "id": 138,
+   "word": "espresso",
+   "ipa": "/ɛˈsprɛsoʊ/",
+   "phonemes": [
+    "ɛ",
+    "s",
+    "p",
+    "r",
+    "ɛ",
+    "s",
+    "oʊ"
+   ],
+   "syllables": 3,
+   "difficulty": "hard",
+   "category": "clusters",
+   "category_label": "Consonant clusters",
+   "target_sounds": [
+    "s",
+    "p",
+    "r"
+   ]
+  },
+  {
+   "id": 139,
+   "word": "cinnamon",
+   "ipa": "/ˈsɪnəmən/",
+   "phonemes": [
+    "s",
+    "ɪ",
+    "n",
+    "ə",
+    "m",
+    "ə",
+    "n"
+   ],
+   "syllables": 3,
+   "difficulty": "hard",
+   "category": "multisyllabic",
+   "category_label": "Multisyllabic words",
+   "target_sounds": [
+    "s",
+    "n",
+    "m"
+   ]
+  },
+  {
+   "id": 140,
+   "word": "ferrari",
+   "ipa": "/fərˈɑri/",
+   "phonemes": [
+    "f",
+    "ər",
+    "ɑ",
+    "r",
+    "i"
+   ],
+   "syllables": 3,
+   "difficulty": "hard",
+   "category": "r_sound",
+   "category_label": "R sounds",
+   "target_sounds": [
+    "f",
+    "r"
+   ]
+  },
+  {
+   "id": 141,
+   "word": "vanilla",
+   "ipa": "/vəˈnɪlə/",
+   "phonemes": [
+    "v",
+    "ə",
+    "n",
+    "ɪ",
+    "l",
+    "ə"
+   ],
+   "syllables": 3,
+   "difficulty": "medium",
+   "category": "multisyllabic",
+   "category_label": "Multisyllabic words",
+   "target_sounds": [
+    "v",
+    "l"
+   ]
   }
  ],
  "word_variants": {
@@ -5537,6 +5666,108 @@
      "IY0"
     ]
    }
+  ],
+  "136": [
+   {
+    "id": "us",
+    "accent": "General American",
+    "ipa": "/ˈbaɪsɪkəl/",
+    "arpabet": [
+     "B",
+     "AY1",
+     "S",
+     "IH0",
+     "K",
+     "AH0",
+     "L"
+    ]
+   }
+  ],
+  "137": [
+   {
+    "id": "us",
+    "accent": "General American",
+    "ipa": "/θri/",
+    "arpabet": [
+     "TH",
+     "R",
+     "IY1"
+    ]
+   }
+  ],
+  "138": [
+   {
+    "id": "us",
+    "accent": "General American",
+    "ipa": "/ɛˈsprɛsoʊ/",
+    "arpabet": [
+     "EH0",
+     "S",
+     "P",
+     "R",
+     "EH1",
+     "S",
+     "OW0"
+    ]
+   }
+  ],
+  "139": [
+   {
+    "id": "us",
+    "accent": "General American",
+    "ipa": "/ˈsɪnəmən/",
+    "arpabet": [
+     "S",
+     "IH1",
+     "N",
+     "AH0",
+     "M",
+     "AH0",
+     "N"
+    ]
+   }
+  ],
+  "140": [
+   {
+    "id": "us",
+    "accent": "General American",
+    "ipa": "/fərˈɑri/",
+    "arpabet": [
+     "F",
+     "ER0",
+     "AA1",
+     "R",
+     "IY0"
+    ]
+   },
+   {
+    "id": "us-2",
+    "accent": "General American (alternate)",
+    "ipa": "/fəˈrɑri/",
+    "arpabet": [
+     "F",
+     "AH0",
+     "R",
+     "AA1",
+     "R",
+     "IY0"
+    ]
+   }
+  ],
+  "141": [
+   {
+    "id": "us",
+    "accent": "General American",
+    "ipa": "/vəˈnɪlə/",
+    "arpabet": [
+     "V",
+     "AH0",
+     "N",
+     "IH1",
+     "L",
+     "AH0"
+    ]
+   }
   ]
  },
  "phonemes": [
@@ -5544,13 +5775,25 @@
    "phoneme": "ə",
    "label": "the quick unstressed 'uh' (as in the first syllable of 'banana')",
    "kind": "vowel",
-   "word_count": 42
+   "word_count": 45
   },
   {
    "phoneme": "r",
    "label": "r as in 'red'",
    "kind": "consonant",
-   "word_count": 40
+   "word_count": 43
+  },
+  {
+   "phoneme": "s",
+   "label": "s as in 'sun'",
+   "kind": "consonant",
+   "word_count": 36
+  },
+  {
+   "phoneme": "l",
+   "label": "l as in 'leaf'",
+   "kind": "consonant",
+   "word_count": 34
   },
   {
    "phoneme": "t",
@@ -5559,64 +5802,52 @@
    "word_count": 34
   },
   {
-   "phoneme": "s",
-   "label": "s as in 'sun'",
-   "kind": "consonant",
-   "word_count": 33
-  },
-  {
-   "phoneme": "l",
-   "label": "l as in 'leaf'",
-   "kind": "consonant",
-   "word_count": 32
-  },
-  {
    "phoneme": "n",
    "label": "n as in 'nose'",
    "kind": "consonant",
-   "word_count": 31
+   "word_count": 33
   },
   {
    "phoneme": "p",
    "label": "p as in 'pen'",
    "kind": "consonant",
-   "word_count": 29
-  },
-  {
-   "phoneme": "k",
-   "label": "k as in 'cat'",
-   "kind": "consonant",
-   "word_count": 27
-  },
-  {
-   "phoneme": "b",
-   "label": "b as in 'bat'",
-   "kind": "consonant",
-   "word_count": 26
+   "word_count": 30
   },
   {
    "phoneme": "i",
    "label": "the 'ee' vowel in 'see'",
    "kind": "vowel",
-   "word_count": 26
+   "word_count": 28
+  },
+  {
+   "phoneme": "k",
+   "label": "k as in 'cat'",
+   "kind": "consonant",
+   "word_count": 28
+  },
+  {
+   "phoneme": "b",
+   "label": "b as in 'bat'",
+   "kind": "consonant",
+   "word_count": 27
   },
   {
    "phoneme": "ɛ",
    "label": "the 'e' vowel in 'bed'",
    "kind": "vowel",
-   "word_count": 24
-  },
-  {
-   "phoneme": "m",
-   "label": "m as in 'moon'",
-   "kind": "consonant",
-   "word_count": 23
+   "word_count": 25
   },
   {
    "phoneme": "ɪ",
    "label": "the short 'i' vowel in 'sit'",
    "kind": "vowel",
-   "word_count": 22
+   "word_count": 25
+  },
+  {
+   "phoneme": "m",
+   "label": "m as in 'moon'",
+   "kind": "consonant",
+   "word_count": 24
   },
   {
    "phoneme": "æ",
@@ -5628,19 +5859,19 @@
    "phoneme": "ər",
    "label": "the unstressed 'er' at the end of 'butter'",
    "kind": "vowel",
-   "word_count": 18
+   "word_count": 19
   },
   {
    "phoneme": "f",
    "label": "f as in 'fan'",
    "kind": "consonant",
-   "word_count": 14
+   "word_count": 15
   },
   {
    "phoneme": "ɑ",
    "label": "the 'ah' vowel in 'father'",
    "kind": "vowel",
-   "word_count": 14
+   "word_count": 15
   },
   {
    "phoneme": "ʌ",
@@ -5658,6 +5889,18 @@
    "phoneme": "aɪ",
    "label": "the 'eye' vowel in 'five'",
    "kind": "vowel",
+   "word_count": 11
+  },
+  {
+   "phoneme": "θ",
+   "label": "voiceless 'th' as in 'thumb'",
+   "kind": "consonant",
+   "word_count": 11
+  },
+  {
+   "phoneme": "oʊ",
+   "label": "the 'oh' vowel in 'go'",
+   "kind": "vowel",
    "word_count": 10
   },
   {
@@ -5673,32 +5916,20 @@
    "word_count": 10
   },
   {
-   "phoneme": "θ",
-   "label": "voiceless 'th' as in 'thumb'",
-   "kind": "consonant",
-   "word_count": 10
-  },
-  {
-   "phoneme": "oʊ",
-   "label": "the 'oh' vowel in 'go'",
-   "kind": "vowel",
-   "word_count": 9
-  },
-  {
    "phoneme": "eɪ",
    "label": "the 'ay' vowel in 'cake'",
    "kind": "vowel",
    "word_count": 8
   },
   {
-   "phoneme": "tʃ",
-   "label": "ch as in 'chair'",
-   "kind": "consonant",
-   "word_count": 7
-  },
-  {
    "phoneme": "v",
    "label": "v as in 'van'",
+   "kind": "consonant",
+   "word_count": 8
+  },
+  {
+   "phoneme": "tʃ",
+   "label": "ch as in 'chair'",
    "kind": "consonant",
    "word_count": 7
   },
@@ -5779,7 +6010,7 @@
   "rabbit_r_as_w": {
    "analysis": {
     "contract_version": "1.1.0",
-    "analysis_id": "3f6a6ee7-58e9-4f0d-b19f-50a09e1b905d",
+    "analysis_id": "c790c51b-12bd-41f2-8922-0aa384453668",
     "word": "rabbit",
     "word_id": 45,
     "status": "assessed",
@@ -6312,11 +6543,11 @@
      "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
      "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds."
     },
-    "processing_ms": 3115,
+    "processing_ms": 11178,
     "disclaimer": "Scores are automated estimates intended for practice feedback. They are not a clinical assessment or diagnosis and have not been clinically validated."
    },
    "feedback": {
-    "summary": "'rabbit' scored 69/100. Let's practise it with the tips below. The second syllable (/bɪt/) closely matched the example.",
+    "summary": "'rabbit' scored 69/100. Let's practice it with the tips below. The second syllable (/bɪt/) closely matched the example.",
     "recommendations": [
      {
       "issue_id": "ph0-substitution",
@@ -6335,7 +6566,7 @@
   "butterfly_correct_us": {
    "analysis": {
     "contract_version": "1.1.0",
-    "analysis_id": "834ee1fc-fcf8-45fb-9b23-38ea23ac4e9b",
+    "analysis_id": "79ca060e-891e-4f58-96fb-40b9b0b3b511",
     "word": "butterfly",
     "word_id": 89,
     "status": "assessed",
@@ -6550,7 +6781,7 @@
       }
      ],
      "target_rank": 1,
-     "words_compared": 8,
+     "words_compared": 6,
      "curves": {
       "t": [
        0.0,
@@ -6954,7 +7185,7 @@
      "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
      "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds."
     },
-    "processing_ms": 927,
+    "processing_ms": 742,
     "disclaimer": "Scores are automated estimates intended for practice feedback. They are not a clinical assessment or diagnosis and have not been clinically validated."
    },
    "feedback": {
@@ -6971,7 +7202,7 @@
   "quality_noisy": {
    "analysis": {
     "contract_version": "1.1.0",
-    "analysis_id": "dd41e82f-c41d-4828-a14f-1d1308ace2e6",
+    "analysis_id": "f3934cf0-d361-416d-9bbb-639d9c14fdab",
     "word": "rabbit",
     "word_id": 45,
     "status": "retry_required",
@@ -7020,7 +7251,7 @@
      "calibration": "Piper voices not used as standards (675 correct recordings of 135 words), 2026-11-11",
      "notes": "Scores compare the recording's waveform features (spectrum, loudness, pitch, timing) with standard recordings using signal processing. No speech-recognition model is used, so feedback names parts of the word rather than individual sounds."
     },
-    "processing_ms": 3,
+    "processing_ms": 2,
     "disclaimer": "Scores are automated estimates intended for practice feedback. They are not a clinical assessment or diagnosis and have not been clinically validated."
    },
    "feedback": {
@@ -7148,6 +7379,6 @@
    "espeak": true,
    "human_recordings": []
   },
-  "words": 135
+  "words": 141
  }
 }

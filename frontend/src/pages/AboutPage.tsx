@@ -26,7 +26,7 @@ function SignalHow() {
       <p>Your recording and the example recordings (the <em>standards</em>) go through the same signal processing: a
         filter removes hum, the sound is cut into 25-millisecond slices, and each slice is measured: its frequency content
         (FFT and mel-frequency cepstral coefficients), loudness, how hissy it is (zero-crossing rate and high-frequency
-        energy) and its pitch (autocorrelation). A normalisation step cancels most of the colouring a microphone or room adds.</p>
+        energy) and its pitch (autocorrelation). A normalization step cancels most of the coloring a microphone or room adds.</p>
       <h2 className="text-xl font-bold">3. Lining up and comparing</h2>
       <p>Dynamic time warping lines your recording up with each standard slice by slice, so speaking faster or slower does not
         count as a difference, and a small voice-size adjustment lets children's and adults' voices match. The app then measures
@@ -41,7 +41,7 @@ function SignalHow() {
         says so and the confidence goes down.</p>
       <h2 className="text-xl font-bold">6. Score and feedback</h2>
       <p>The score combines sound-pattern similarity (45%), the common-mistake check (20%), the loudness pattern (15%), the pitch
-        pattern (5%, for words with two or more syllables), syllables (5%) and timing (10%). Slow, careful speech is not penalised.
+        pattern (5%, for words with two or more syllables), syllables (5%) and timing (10%). Slow, careful speech is not penalized.
         Tips are generated only from what was measured; when an AI model writes them, anything not backed by a measurement is
         removed automatically.</p>
     </Card>
@@ -79,13 +79,13 @@ function PhonemeHow() {
       <p>Before scoring, the recording is checked for silence, low volume, distortion, background noise and cut-off words.
         If the recording is not good enough you are asked to record again instead of receiving a misleading score.</p>
       <h2 className="text-xl font-bold">2. Sound-by-sound analysis</h2>
-      <p>A speech recognition model trained to recognise individual speech sounds estimates, for every expected sound,
+      <p>A speech recognition model trained to recognize individual speech sounds estimates, for every expected sound,
         how likely it is that you produced that sound <em>rather than any other sound or nothing</em>. This catches cases where
-        a word is recognisable but a sound is wrong (for example “wabbit” for “rabbit”). American, British and other accepted
+        a word is recognizable but a sound is wrong (for example “wabbit” for “rabbit”). American, British and other accepted
         variants are compared and the closest one is used, so a regional accent is not marked as an error.</p>
       <h2 className="text-xl font-bold">3. Supporting measures</h2>
       <p>The overall score combines sound accuracy (60%), acoustic similarity to example recordings measured with dynamic
-        time warping (20%), whether all syllables were present (10%) and timing (10%). Slow, careful speech is not penalised.</p>
+        time warping (20%), whether all syllables were present (10%) and timing (10%). Slow, careful speech is not penalized.</p>
       <h2 className="text-xl font-bold">4. Feedback</h2>
       <p>Tips are generated only from the problems the analysis actually measured. When an AI model writes the tips,
         every tip must refer to a measured problem; anything else is removed automatically.</p>

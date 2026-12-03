@@ -2,11 +2,11 @@
 
 ## Where we are (v0.1.0)
 
-The core workflow works end to end and is tested: word -> hear -> record -> analyse (phoneme GOP,
+The core workflow works end to end and is tested: word -> hear -> record -> analyze (phoneme GOP,
 validated on speechocean762) -> score -> grounded feedback -> next word, plus adaptive sessions,
 dashboard, history, privacy controls, CI and Docker. See the status table in the README.
 
-## How the original build was parallelised
+## How the original build was parallelized
 
 The architecture was designed so these streams only meet at contracts:
 

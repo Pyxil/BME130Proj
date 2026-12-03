@@ -2,7 +2,7 @@
 
 export const RATING_LABEL: Record<string, string> = {
   mastered: "Mastered",
-  satisfactory: "Good - keep practising",
+  satisfactory: "Good - keep practicing",
   needs_practice: "Needs more practice",
 };
 

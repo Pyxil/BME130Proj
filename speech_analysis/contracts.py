@@ -78,7 +78,7 @@ class PhonemeScore(BaseModel):
     likely_realization_probability: float | None = None
     deletion_probability: float | None = None
     accepted_variant: str | None = Field(
-        None, description="Accepted allophone/accent realisation that explained the audio better, if any.",
+        None, description="Accepted allophone/accent realization that explained the audio better, if any.",
     )
     start_s: float | None = Field(None, description="Approximate start time (seconds, trimmed audio).")
     end_s: float | None = None
@@ -90,7 +90,7 @@ class ComponentScore(BaseModel):
         "spectral_similarity", "loudness_contour", "pitch_contour", "minimal_pair_contrast",
     ]
     score: float | None = Field(None, ge=0, le=100)
-    weight: float = Field(description="Configured weight (renormalised over available components).")
+    weight: float = Field(description="Configured weight (renormalized over available components).")
     available: bool
     details: dict[str, Any] = Field(default_factory=dict)
 

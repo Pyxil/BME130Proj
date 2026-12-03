@@ -23,7 +23,7 @@ export function resample(input: Float32Array, fromRate: number, toRate = TARGET_
   if (fromRate === toRate) return input;
   let src = input;
   if (toRate < fromRate) {
-    const cutoff = (0.45 * toRate) / fromRate; // normalised cutoff (cycles/sample)
+    const cutoff = (0.45 * toRate) / fromRate; // normalized cutoff (cycles/sample)
     const half = 16;
     const taps = new Float32Array(2 * half + 1);
     let sum = 0;

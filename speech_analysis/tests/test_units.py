@@ -81,14 +81,14 @@ def test_quality_gate_rejects_bad_recordings(name, code):
     assert code in {i.code for i in p.quality.issues if i.blocking}
 
 
-def test_good_recording_is_trimmed_and_normalised():
+def test_good_recording_is_trimmed_and_normalized():
     y, sr = sf.read(FIX / "rabbit_correct.wav", dtype="float32")
     p = prepare_audio(y, sr)
     assert p.quality.usable and p.quality.snr_db > 30
     assert len(p.audio) < len(y)  # silence trimmed
     assert np.max(np.abs(p.audio)) <= 0.99
     level = float(np.percentile(frame_rms_db(p.audio, 16000), 95))
-    assert level == pytest.approx(-20.0, abs=1.5)  # loudness-normalised speech level
+    assert level == pytest.approx(-20.0, abs=1.5)  # loudness-normalized speech level
     assert p.engine_audio is not None and len(p.engine_audio) > len(p.audio)
 
 

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design tokens. Colours meet WCAG AA contrast for text on their intended backgrounds. */
+/* Design tokens. Colors meet WCAG AA contrast for text on their intended backgrounds. */
 @theme {
   --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-sans: "Atkinson Hyperlegible", "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -71,7 +71,7 @@
   --chart-axis: #475569;
   --chart-surface: #ffffff;
   /* Recording vs. standard (validated: light ΔE 15.7 CVD / 16.4 normal; dark 16.1 / 17.1; all >= 3:1).
-     Tritan separation is low, so the standard's line is also dashed and both lines are labelled. */
+     Tritan separation is low, so the standard's line is also dashed and both lines are labeled. */
   --chart-you: #0d9488;
   --chart-standard: #2a78d6;
 }

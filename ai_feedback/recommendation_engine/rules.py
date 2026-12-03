@@ -22,7 +22,7 @@ def progress_note(req: FeedbackRequest) -> str:
     if delta >= 5:
         note = f"Your score improved by {delta} points compared with your last attempt ({last} -> {score})."
     elif delta <= -5:
-        note = f"This attempt scored {abs(delta)} points lower than your last one ({last} -> {score}). That's normal when practising; take a breath and try again."
+        note = f"This attempt scored {abs(delta)} points lower than your last one ({last} -> {score}). That's normal when practicing; take a breath and try again."
     else:
         note = f"Your score is similar to your last attempt ({last} -> {score})."
     if score > best and len(prev) > 1:
@@ -85,7 +85,7 @@ def rule_based_feedback(req: FeedbackRequest, reason: str | None = None) -> Feed
     elif rating == "satisfactory":
         summary = f"Good attempt at '{word}' ({score}/100). A little practice will make it even clearer."
     else:
-        summary = f"'{word}' scored {score}/100. Let's practise it with the tips below."
+        summary = f"'{word}' scored {score}/100. Let's practice it with the tips below."
     if strengths:
         summary += " " + strengths[0]["message"]
     recs = [_tip_for(i, word, n_phones) for i in issues[:3]]

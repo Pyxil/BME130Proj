@@ -21,7 +21,7 @@ def power_spectrogram(y: np.ndarray, sr: int = SR) -> np.ndarray:
 
 
 def warp_spectrum(P: np.ndarray, alpha: float) -> np.ndarray:
-    """Linear frequency warp ``P'(f) = P(alpha * f)`` (vocal tract length normalisation).
+    """Linear frequency warp ``P'(f) = P(alpha * f)`` (vocal tract length normalization).
 
     ``alpha > 1`` maps higher source frequencies down, which brings a speaker
     with a shorter vocal tract (higher formants) closer to a longer one.
@@ -55,7 +55,7 @@ def log_mel(y: np.ndarray, sr: int = SR, alpha: float = 1.0, P: np.ndarray | Non
 
 
 def cmvn(X: np.ndarray) -> np.ndarray:
-    """Per-utterance cepstral mean and variance normalisation."""
+    """Per-utterance cepstral mean and variance normalization."""
     mu = X.mean(axis=0, keepdims=True)
     sd = X.std(axis=0, keepdims=True) + 1e-8
     return (X - mu) / sd
@@ -63,7 +63,7 @@ def cmvn(X: np.ndarray) -> np.ndarray:
 
 def mfcc(
     y: np.ndarray, sr: int = SR, n_mfcc: int = 13, alpha: float = 1.0, deltas: bool = True,
-    normalise: bool = True, P: np.ndarray | None = None,
+    normalize: bool = True, P: np.ndarray | None = None,
 ) -> np.ndarray:
     """MFCC (c1..c12, dropping energy c0) with optional deltas, shape (frames, dims)."""
     L = log_mel(y, sr, alpha=alpha, P=P)
@@ -72,7 +72,7 @@ def mfcc(
     if deltas and C.shape[0] >= 9:
         feats.append(librosa.feature.delta(C.T, width=9).T)
     X = np.concatenate(feats, axis=1)
-    return cmvn(X) if normalise else X
+    return cmvn(X) if normalize else X
 
 
 def energy_db(y: np.ndarray, sr: int = SR) -> np.ndarray:
@@ -126,7 +126,7 @@ def syllable_nuclei(y: np.ndarray, sr: int = SR, voiced_prob: np.ndarray | None 
 
     A nucleus is a local maximum of the smoothed 300-2500 Hz energy contour
     that is within ``rel_threshold_db`` of the loudest frame, separated from
-    neighbouring peaks by a dip of at least ``min_dip_db`` and at least 100 ms
+    neighboring peaks by a dip of at least ``min_dip_db`` and at least 100 ms
     away, and (if pitch is available) voiced.  Restricting the band suppresses
     fricative noise such as /s/.  This is a heuristic estimate used as
     supporting evidence only.

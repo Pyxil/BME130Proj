@@ -127,7 +127,7 @@ def ctc_viterbi_align(
     """Best single CTC path for ``sequence`` (forced alignment).
 
     ``peak_*`` covers frames emitting the token itself (CTC outputs are peaky,
-    so this is usually short).  ``seg_*`` extends each token over neighbouring
+    so this is usually short).  ``seg_*`` extends each token over neighboring
     blank frames, splitting blank runs halfway between tokens, to give an
     approximate phone segment usable for timing and region mapping.  These
     segments are approximations, not phonetically exact boundaries.
@@ -263,7 +263,7 @@ def ctc_gop(
     """Substitution/deletion-aware GOP for every canonical position.
 
     Elements of ``canonical`` and ``candidates`` are *units*: either a single
-    token id or a tuple of token ids (e.g. a diphthong that the recogniser
+    token id or a tuple of token ids (e.g. a diphthong that the recognizer
     writes as two symbols).  Substitution replaces a whole unit.
 
     Args:
@@ -273,7 +273,7 @@ def ctc_gop(
             phone inventory of the language).
         blank: blank token id.
         accepted: optional ``{position: units}`` treated as *correct*
-            realisations (allophones, accepted accent variants).  They are added
+            realizations (allophones, accepted accent variants).  They are added
             to the numerator of the accepted posterior.
         include_deletion: also consider deleting the unit.
         keep_distribution: include the full per-position distribution.
