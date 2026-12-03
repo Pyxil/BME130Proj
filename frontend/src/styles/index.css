@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Design tokens. Colors meet WCAG AA contrast for text on their intended backgrounds. */
 @theme {
-  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Atkinson Hyperlegible", "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ipa: "Noto Sans", "Charis SIL", "Doulos SIL", "Lucida Sans Unicode", ui-sans-serif, sans-serif;
 
   --color-brand-50: #f5f7ef;
@@ -23,14 +39,15 @@
 
 @layer base {
   html {
+    color-scheme: only light;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
-    font-size: 1.0625rem;
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-size: 1rem;
     line-height: 1.6;
   }
-  h1, h2, legend {
+  h1 {
     font-family: var(--font-display);
   }
   /* Highly visible keyboard focus for accessibility */
@@ -62,7 +79,7 @@
 }
 
 /* Chart tokens (validated with the dataviz palette validator: accent vs de-emphasis gray
-   light ΔE 18.1 CVD / 23.1 normal; dark ΔE 21.4 / 24.0). The gray sits below 3:1 by design,
+   ΔE 18.1 CVD / 23.1 normal). The gray sits below 3:1 by design,
    so charts ship direct labels, tooltips and a table view. */
 :root {
   --chart-accent: #0d9488;
@@ -70,21 +87,10 @@
   --chart-grid: #e2e8f0;
   --chart-axis: #475569;
   --chart-surface: #ffffff;
-  /* Recording vs. standard (validated: light ΔE 15.7 CVD / 16.4 normal; dark 16.1 / 17.1; all >= 3:1).
+  /* Recording vs. standard (validated: ΔE 15.7 CVD / 16.4 normal; both >= 3:1).
      Tritan separation is low, so the standard's line is also dashed and both lines are labeled. */
   --chart-you: #0d9488;
   --chart-standard: #2a78d6;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --chart-accent: #13a898;
-    --chart-muted: #475569;
-    --chart-grid: #1e293b;
-    --chart-axis: #94a3b8;
-    --chart-surface: #0f172a;
-    --chart-you: #13a898;
-    --chart-standard: #3987e5;
-  }
 }
 
 @layer components {
@@ -93,8 +99,8 @@
     color: #252c27;
   }
   .studio-heading {
-    font: 400 clamp(2.35rem, 5vw, 4rem)/1.12 var(--font-display);
-    letter-spacing: -0.035em;
+    font: 400 clamp(2.25rem, 4.4vw, 3rem)/1.12 var(--font-display);
+    letter-spacing: normal;
   }
   .studio-player {
     display: flex;
@@ -108,8 +114,8 @@
     border-radius: 1.125rem;
   }
   .studio-word {
-    font: 400 clamp(3rem, 7vw, 6rem)/1.04 var(--font-display);
-    letter-spacing: -0.045em;
+    font: 400 clamp(3.5rem, 8.75vw, 7rem)/1.04 var(--font-display);
+    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
   }
   .studio-replay {
@@ -121,8 +127,4 @@
     font-weight: 600;
   }
   .studio-replay:hover { background: #f4f7e8; }
-  @media (prefers-color-scheme: dark) {
-    .studio-shell { background: #151d1b; color: #f6f4ed; }
-    .studio-player { background: #243632; }
-  }
 }

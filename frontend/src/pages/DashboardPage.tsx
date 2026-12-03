@@ -18,9 +18,9 @@ const NEEDS_WORK_BELOW = 85;
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: React.ReactNode }) {
   return (
     <Card as="div" className="p-4 sm:p-5">
-      <p className="text-sm font-bold text-slate-600 dark:text-slate-400">{label}</p>
+      <p className="text-sm font-bold text-slate-600">{label}</p>
       <p className="mt-1 text-4xl font-semibold tabular-nums">{value}</p>
-      {sub && <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{sub}</p>}
+      {sub && <p className="mt-1 text-sm text-slate-600">{sub}</p>}
     </Card>
   );
 }
@@ -31,7 +31,7 @@ function ChartTooltip({ active, payload, label, unit }: {
   if (!active || !payload?.length) return null;
   const p = payload[0];
   return (
-    <div className="rounded-lg bg-white px-3 py-2 text-sm shadow-lg ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
+    <div className="rounded-lg bg-white px-3 py-2 text-sm shadow-lg ring-1 ring-slate-200">
       <p className="font-bold">{String(label)}</p>
       <p>{p.value} {unit}{"attempts" in p.payload ? ` · ${String(p.payload.attempts)} attempts` : ""}</p>
     </div>
@@ -78,7 +78,7 @@ export default function DashboardPage() {
 
       <Card aria-labelledby="trend-h">
         <h2 id="trend-h" className="text-xl font-bold">Pronunciation score over time</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Daily average of scored attempts. Lines mark the mastery (90) and satisfactory (70) levels.</p>
+        <p className="text-sm text-slate-600">Daily average of scored attempts. Lines mark the mastery (90) and satisfactory (70) levels.</p>
         <div className="mt-4 h-72" role="img" aria-label={`Line chart of daily average scores across ${trend.length} days`}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={trend} margin={{ top: 10, right: 16, bottom: 0, left: -12 }}>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card aria-labelledby="sounds-h">
           <h2 id="sounds-h" className="text-xl font-bold">Sounds by accuracy</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Your weakest sounds first. Highlighted bars are below {NEEDS_WORK_BELOW} and worth practicing.</p>
+          <p className="text-sm text-slate-600">Your weakest sounds first. Highlighted bars are below {NEEDS_WORK_BELOW} and worth practicing.</p>
           <div className="mt-4" style={{ height: Math.max(160, sounds.length * 30 + 30) }} role="img"
             aria-label={`Bar chart of average score per sound for ${sounds.length} sounds`}>
             <ResponsiveContainer width="100%" height="100%">
@@ -138,7 +138,7 @@ export default function DashboardPage() {
           {data.most_mispronounced.length === 0 ? <p className="mt-2">No sound has been flagged yet. 👏</p> : (
             <ul className="mt-3 space-y-3">
               {data.most_mispronounced.map((s) => (
-                <li key={s.phoneme} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
+                <li key={s.phoneme} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3">
                   <span className="ipa text-2xl font-semibold">/{s.phoneme}/</span>
                   <span className="text-sm">
                     flagged in {s.poor_count} of {s.attempts} attempts ({Math.round(s.poor_rate * 100)}%)
@@ -162,10 +162,10 @@ export default function DashboardPage() {
           </div>
           {data.words_needing_practice.length === 0 ? <p className="mt-2">Every word you've tried is mastered. 🎉</p> : (
             <table className="mt-3 w-full text-left">
-              <thead className="text-sm text-slate-600 dark:text-slate-400"><tr><th className="py-1">Word</th><th>Last</th><th>Best</th><th>Tries</th></tr></thead>
+              <thead className="text-sm text-slate-600"><tr><th className="py-1">Word</th><th>Last</th><th>Best</th><th>Tries</th></tr></thead>
               <tbody>
                 {data.words_needing_practice.map((w) => (
-                  <tr key={w.word_id} className="border-t border-slate-100 dark:border-slate-800">
+                  <tr key={w.word_id} className="border-t border-slate-100">
                     <td className="py-2 font-bold">{w.word}</td><td>{w.last_score ?? "–"}</td><td>{w.best_score ?? "–"}</td><td>{w.attempts}</td>
                   </tr>
                 ))}
@@ -175,12 +175,12 @@ export default function DashboardPage() {
         </Card>
         <Card aria-labelledby="recent-h">
           <h2 id="recent-h" className="text-xl font-bold">Recent practice sessions</h2>
-          <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+          <ul className="mt-3 divide-y divide-slate-100">
             {data.recent_sessions.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
                   <span className="font-bold capitalize">{s.mode}</span>{" "}
-                  <span className="text-sm text-slate-600 dark:text-slate-400">{new Date(s.started_at).toLocaleDateString()}</span>
+                  <span className="text-sm text-slate-600">{new Date(s.started_at).toLocaleDateString()}</span>
                 </span>
                 <span className="flex items-center gap-2 text-sm">
                   {s.words_attempted}/{s.total_words} words · avg {s.average_score ?? "–"}

@@ -8,7 +8,7 @@ export function ScoreRing({ score, size = 148, label = "Pronunciation score" }: 
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} aria-hidden="true" className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="currentColor" className="text-slate-200 dark:text-slate-800" strokeWidth="12" fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="currentColor" className="text-slate-200" strokeWidth="12" fill="none" />
         <circle
           cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth="12" strokeLinecap="round"
           stroke={scoreColor(score)} strokeDasharray={`${c * pct} ${c}`}
@@ -19,7 +19,7 @@ export function ScoreRing({ score, size = 148, label = "Pronunciation score" }: 
         <span className="text-4xl font-bold" aria-label={`${label}: ${score ?? "not available"} out of 100`}>
           {score ?? "—"}
         </span>
-        <span className="text-sm text-slate-500 dark:text-slate-400" aria-hidden="true">/ 100</span>
+        <span className="text-sm text-slate-500" aria-hidden="true">/ 100</span>
       </div>
     </div>
   );

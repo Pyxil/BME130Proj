@@ -39,7 +39,7 @@ export default function SettingsPage() {
     a.click();
     URL.revokeObjectURL(url);
   };
-  const select = "mt-1 min-h-12 rounded-xl border border-slate-300 bg-white px-3 text-lg dark:border-slate-700 dark:bg-slate-900";
+  const select = "mt-1 min-h-12 rounded-xl border border-slate-300 bg-white px-3 text-lg";
 
   return (
     <div className="space-y-6">
@@ -67,7 +67,7 @@ export default function SettingsPage() {
             </select>
           </label>
         </div>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Both American and British pronunciations are always accepted when scoring.</p>
+        <p className="text-sm text-slate-600">Both American and British pronunciations are always accepted when scoring.</p>
       </Card>
 
       <Card className="space-y-4">
@@ -78,7 +78,7 @@ export default function SettingsPage() {
               e.target.checked ? "Recordings will be saved so you can listen back." : "New recordings will not be saved.")} />
           <span>
             <span className="block text-lg font-bold">Save my recordings</span>
-            <span className="text-slate-700 dark:text-slate-300">
+            <span className="text-slate-700">
               Off by default. When on, your recordings are stored on the server so you can replay them in History.
               When off, audio is analyzed and then discarded; only scores are kept.
             </span>
@@ -92,7 +92,7 @@ export default function SettingsPage() {
       </Card>
 
       <Card className="space-y-3">
-        <h2 className="text-xl font-bold text-rose-800 dark:text-rose-300">Delete account</h2>
+        <h2 className="text-xl font-bold text-rose-800">Delete account</h2>
         <p>This permanently deletes your account, scores and recordings. Type <strong>DELETE</strong> to confirm.</p>
         <div className="flex flex-wrap gap-3">
           <input aria-label="Type DELETE to confirm" className={select} value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />

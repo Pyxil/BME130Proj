@@ -45,5 +45,5 @@ export function Waveform({ analyser, active }: { analyser: AnalyserNode | null; 
     return () => cancelAnimationFrame(raf);
   }, [analyser, active]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="h-24 w-full rounded-xl bg-slate-50 dark:bg-slate-950" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="h-24 w-full rounded-xl bg-slate-50" />;
 }

@@ -25,7 +25,7 @@ export default function HistoryPage() {
         <Card className="relative overflow-x-auto p-0 sm:p-0">
           <table className="w-full text-left">
             <caption className="sr-only">Previous attempts, newest first</caption>
-            <thead className="bg-brand-50 text-sm text-slate-600 dark:bg-brand-900 dark:text-brand-100">
+            <thead className="bg-brand-50 text-sm text-slate-600">
               <tr>
                 <th scope="col" className="px-4 py-3">When</th>
                 <th scope="col" className="px-4 py-3">Word</th>
@@ -36,7 +36,7 @@ export default function HistoryPage() {
             </thead>
             <tbody>
               {data.items.map((a) => (
-                <tr key={a.id} className="border-t border-slate-100 dark:border-slate-800">
+                <tr key={a.id} className="border-t border-slate-100">
                   <td className="px-4 py-3 text-sm">{new Date(a.created_at).toLocaleString()}</td>
                   <td className="px-4 py-3 text-lg font-bold">{a.word} <span className="text-sm font-normal text-slate-500">#{a.attempt_number}</span></td>
                   <td className="px-4 py-3 text-lg">{a.overall_score ?? "–"}</td>
@@ -45,7 +45,7 @@ export default function HistoryPage() {
                       : <Badge>{a.status === "retry_required" ? "Re-record needed" : "Inconclusive"}</Badge>}
                     {a.has_recording && <span className="ml-2" title="Recording stored">🎧</span>}
                   </td>
-                  <td className="px-4 py-3"><Link className="font-bold text-brand-800 underline dark:text-brand-200" to={`/history/${a.id}`}>Details</Link></td>
+                  <td className="px-4 py-3"><Link className="font-bold text-brand-800 underline" to={`/history/${a.id}`}>Details</Link></td>
                 </tr>
               ))}
             </tbody>
