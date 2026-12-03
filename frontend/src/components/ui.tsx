@@ -14,7 +14,7 @@ const VARIANTS: Record<Variant, string> = {
 export function Button({
   variant = "primary", size = "md", className = "", children, ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: "md" | "lg"; children: ReactNode }) {
-  const sizes = size === "lg" ? "min-h-14 px-6 text-lg" : "min-h-12 px-5 text-base";
+  const sizes = size === "lg" ? "min-h-14 px-6 text-base" : "min-h-12 px-5 text-[0.9375rem]";
   return (
     <button
       className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed ${sizes} ${VARIANTS[variant]} ${className}`}
@@ -53,7 +53,7 @@ export function Alert({ kind = "info", title, children }: { kind?: "info" | "err
   }[kind];
   return (
     <div role={kind === "error" ? "alert" : "status"} className={`rounded-xl p-4 ring-1 ${styles}`}>
-      {title && <p className="font-bold">{title}</p>}
+      {title && <p className="font-semibold">{title}</p>}
       <div>{children}</div>
     </div>
   );

@@ -21,7 +21,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-[#f6f4ed]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 lg:flex-row lg:items-center lg:justify-between">
-          <NavLink to="/practice" className="flex items-center gap-2 font-display text-3xl tracking-tight text-brand-800">
+          <NavLink to="/practice" className="flex items-center gap-2 font-display text-[2rem] leading-none text-brand-800">
             <svg viewBox="0 0 32 32" className="size-8 text-record" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
               <path d="M3 14v4m6-10v16m7-21v26m7-20v14m6-10v6" />
             </svg>
@@ -35,7 +35,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   key={l.to}
                   to={l.to}
                   className={({ isActive }) =>
-                    `rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? "bg-brand-100 text-brand-900" : "text-slate-700 hover:bg-slate-100"}`
+                    `rounded-lg px-3 py-2 text-sm ${isActive ? "bg-brand-100 font-semibold text-brand-900" : "text-slate-700 hover:bg-slate-100"}`
                   }
                 >
                   {l.label}
@@ -44,7 +44,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => { logout(); navigate("/login"); }}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100"
+                className="rounded-lg px-3 py-2 text-sm font-normal text-slate-600 hover:bg-slate-100"
               >
                 Sign out
               </button>

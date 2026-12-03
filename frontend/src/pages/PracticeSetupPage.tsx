@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import fox from "../assets/fox.svg";
 import { Alert, Button, Card } from "../components/ui";
 import { ApiError } from "../services/api";
@@ -47,13 +48,8 @@ export default function PracticeSetupPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="studio-heading">Practice your pronunciation</h1>
-          <p className="mt-1 text-lg text-slate-700">Choose some words. Listen, then give them a try.</p>
-        </div>
-        <img src={fox} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
-      </div>
+      <WoodlandHeading companion={fox} title="Practice your pronunciation"
+        description="Choose some words. Listen, then give them a try." />
       {active && (
         <Alert kind="info" title="You have a session in progress">
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -64,14 +60,14 @@ export default function PracticeSetupPage() {
       )}
       <Card>
         <fieldset>
-          <legend className="text-xl font-bold">1. Choose what to practice</legend>
+          <legend className="text-[1.1875rem] font-medium">Choose what to practice</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {MODES.map((m) => (
               <label key={m.mode}
                 className={`flex cursor-pointer gap-3 rounded-xl p-4 ring-2 transition ${mode === m.mode ? "bg-brand-50 ring-brand-600" : "ring-slate-200 hover:ring-brand-300"}`}>
                 <input type="radio" name="mode" value={m.mode} checked={mode === m.mode} onChange={() => setMode(m.mode)} className="mt-1.5 h-5 w-5 accent-brand-700" />
                 <span>
-                  <span className="block text-lg font-bold">{m.title}</span>
+                  <span className="block text-lg font-medium">{m.title}</span>
                   <span className="text-slate-600">{m.text}</span>
                 </span>
               </label>
@@ -80,7 +76,7 @@ export default function PracticeSetupPage() {
         </fieldset>
         {mode === "phoneme" && (
           <div className="mt-5">
-            <label htmlFor="phoneme" className="block font-bold">Sound to practice</label>
+            <label htmlFor="phoneme" className="block font-medium">Sound to practice</label>
             <select id="phoneme" value={phoneme} onChange={(e) => setPhoneme(e.target.value)}
               className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg sm:w-96">
               {phonemes.map((p) => (
@@ -90,12 +86,12 @@ export default function PracticeSetupPage() {
           </div>
         )}
         {mode !== "protocol" && <fieldset className="mt-6">
-          <legend className="text-xl font-bold">2. How many words?</legend>
+          <legend className="text-[1.1875rem] font-medium">How many words?</legend>
           <div className="mt-3 flex gap-3">
             {[5, 10, 20].map((n) => (
               <label key={n} className={`flex min-h-12 cursor-pointer items-center rounded-xl px-5 ring-2 ${size === n ? "bg-brand-50 ring-brand-600" : "ring-slate-200"}`}>
                 <input type="radio" name="size" className="sr-only" checked={size === n} onChange={() => setSize(n)} />
-                <span className="text-lg font-bold">{n}</span>
+                <span className="text-base font-medium">{n}</span>
               </label>
             ))}
           </div>

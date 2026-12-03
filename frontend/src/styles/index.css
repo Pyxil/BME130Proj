@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Design tokens. Colors meet WCAG AA contrast for text on their intended backgrounds. */
 @theme {
-  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Atkinson Hyperlegible", "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ipa: "Noto Sans", "Charis SIL", "Doulos SIL", "Lucida Sans Unicode", ui-sans-serif, sans-serif;
 
   --color-brand-50: #f5f7ef;
@@ -28,10 +44,10 @@
   }
   body {
     @apply bg-slate-50 text-slate-900 antialiased;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
   }
-  h1, h2, legend {
+  h1 {
     font-family: var(--font-display);
   }
   /* Highly visible keyboard focus for accessibility */
@@ -83,8 +99,8 @@
     color: #252c27;
   }
   .studio-heading {
-    font: 400 clamp(2.35rem, 5vw, 4rem)/1.12 var(--font-display);
-    letter-spacing: -0.035em;
+    font: 400 clamp(2.25rem, 4.4vw, 3rem)/1.12 var(--font-display);
+    letter-spacing: normal;
   }
   .studio-player {
     display: flex;
@@ -98,8 +114,8 @@
     border-radius: 1.125rem;
   }
   .studio-word {
-    font: 400 clamp(3rem, 7vw, 6rem)/1.04 var(--font-display);
-    letter-spacing: -0.045em;
+    font: 400 clamp(3.5rem, 8.75vw, 7rem)/1.04 var(--font-display);
+    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
   }
   .studio-replay {
