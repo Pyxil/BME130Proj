@@ -15,7 +15,7 @@ flowchart LR
     DB[(PostgreSQL / SQLite<br/>SQLAlchemy + Alembic)]
   end
   subgraph SA["speech_analysis (library)"]
-    AP[audio_processing<br/>quality gate, trim, normalise]
+    AP[audio_processing<br/>quality gate, trim, normalize]
     FE[feature_extraction<br/>MFCC, log-mel, F0, nuclei]
     PE[phoneme_analysis<br/>engines + CTC GOP + variants]
     SC[scoring<br/>DTW, syllables, timing, scorer]
@@ -87,12 +87,12 @@ Two engines share the audio processing and quality gate (step 1):
    spectrum. Per frame: short-time energy, zero-crossing rate, spectral centroid, energy in four bands
    (80-500, 500-1500, 1500-3500, 3500-8000 Hz), pitch by autocorrelation (computed with the FFT,
    Wiener-Khinchin), and MFCCs (pre-emphasis, 40 mel filters, log, DCT) with cepstral mean/variance
-   normalisation, which cancels a microphone's linear filter. The comparison vector per frame is MFCC
+   normalization, which cancels a microphone's linear filter. The comparison vector per frame is MFCC
    c1-c12 + their deltas + loudness relative to the loudest frame.
 2. **Standards** (`standards.py`): human recordings in `data/reference_audio/` when present, plus Piper
    voices (3 voices x every pronunciation variant) for every word, generated once and cached.
 3. **Alignment** (`compare.py`): dynamic time warping with a Sakoe-Chiba band, searched over 7 frequency-warp
-   factors (vocal tract length normalisation), so speaking rate and voice size are not counted as errors.
+   factors (vocal tract length normalization), so speaking rate and voice size are not counted as errors.
    The standard that explains the recording best (overall distance + half the worst part's) is used, which
    gives accent tolerance.
 4. **Measures** along the aligned path: spectral distance (mean frame distance), loudness-contour
@@ -120,8 +120,8 @@ Two engines share the audio processing and quality gate (step 1):
 - Quality gate (`QualityThresholds`, configurable): duration, speech duration, level (< -45 dBFS -> too quiet),
   clipping (> 1% of samples), SNR estimate (< 15 dB rejected, < 25 dB lowers confidence), and
   truncation (speech active in the first or last 40 ms). Blocking issues return `retry_required`.
-- Two outputs: tightly trimmed, loudness-normalised speech (80 ms padding) for DTW/timing, and the same
-  gain with 0.3 s of real context for the phoneme model (initial consonants are recognised much better
+- Two outputs: tightly trimmed, loudness-normalized speech (80 ms padding) for DTW/timing, and the same
+  gain with 0.3 s of real context for the phoneme model (initial consonants are recognized much better
   with leading context).
 
 ### 2. Features (`speech_analysis/feature_extraction`)
@@ -147,7 +147,7 @@ Outputs per phone: posterior, best competing phone ("may have sounded like /w/")
 approximate time span (Viterbi alignment).
 
 **Accent tolerance.** Every word variant (General American, CMUdict alternates, British RP) is scored and
-the best-explained one used. Context rules in `variation.py` add accepted realisations: cot-caught merger
+the best-explained one used. Context rules in `variation.py` add accepted realizations: cot-caught merger
 (AA~AO), unstressed vowel reduction (ə~ɪ), happy-tensing, flapped /t/~/d/ between vowels. Rules are
 conservative: /w/ for /r/ is never accepted.
 
@@ -155,7 +155,7 @@ conservative: /w/ for /r/ is never accepted.
 one is `recognized_word`. This is *not* used for the score.
 
 ### 4. Supporting measures (`speech_analysis/scoring`)
-- **Acoustic similarity**: DTW (anti-diagonal vectorised, Sakoe-Chiba band 0.35) on CMVN MFCCs against
+- **Acoustic similarity**: DTW (anti-diagonal vectorized, Sakoe-Chiba band 0.35) on CMVN MFCCs against
   Piper references of the matched variant (several voices), with a vocal-tract-length warp search
   (factors 0.88-1.12). Cost -> similarity via a calibrated logistic.
 - **Syllable completeness**: 0.7 x fraction of vowels present (model) + 0.3 x acoustic nucleus count (+/-1).
@@ -165,7 +165,7 @@ one is `recognized_word`. This is *not* used for the score.
 ### 5. Scoring (`scorer.py`)
 - Phone score = per-phone calibrated expected expert rating (0-100).
 - Phoneme accuracy = word-level calibration of phone scores (expected expert word rating).
-- Overall = weighted mean over available components (default 0.6 / 0.2 / 0.1 / 0.1, renormalised).
+- Overall = weighted mean over available components (default 0.6 / 0.2 / 0.1 / 0.1, renormalized).
 - Status per phone: good >= 85, fair >= 70, poor < 70, missing (deletion most likely).
 - Rating: mastered (>= 90 and every sound good), needs practice (< 70 or a sound < 60), else satisfactory.
   The overall score is capped to stay consistent with the label (configurable `cap_scores`).
@@ -200,12 +200,12 @@ erDiagram
   users ||--o{ practice_sessions : has
   users ||--o{ attempts : makes
   practice_sessions ||--o{ attempts : contains
-  words ||--o{ attempts : "is practised in"
+  words ||--o{ attempts : "is practiced in"
   attempts ||--o{ attempt_phonemes : "has per-sound results"
   attempts ||--o| recordings : "may keep audio (consent)"
 ```
 
-`attempts.analysis` stores the full `AnalysisResult` JSON (auditable); `attempt_phonemes` is denormalised
+`attempts.analysis` stores the full `AnalysisResult` JSON (auditable); `attempt_phonemes` is denormalized
 for fast progress queries. Deleting a user cascades to everything; recording files are deleted with rows.
 
 ## Security and privacy

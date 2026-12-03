@@ -2,14 +2,14 @@
   {
     "file": "butterfly_correct_us.wav",
     "word": "butterfly",
-    "realised": "B AH1 T ER0 F L AY2",
+    "realized": "B AH1 T ER0 F L AY2",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "correct"
   },
   {
     "file": "butterfly_correct_gb.wav",
     "word": "butterfly",
-    "realised": "B AH1 T AH0 F L AY2",
+    "realized": "B AH1 T AH0 F L AY2",
     "voice": "en_GB-vctk-medium:5",
     "kind": "correct",
     "variant": "gb"
@@ -17,7 +17,7 @@
   {
     "file": "butterfly_vowel_error.wav",
     "word": "butterfly",
-    "realised": "B AE1 T ER0 F L AY2",
+    "realized": "B AE1 T ER0 F L AY2",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "error",
     "position": 1
@@ -25,14 +25,14 @@
   {
     "file": "rabbit_correct.wav",
     "word": "rabbit",
-    "realised": "R AE1 B AH0 T",
+    "realized": "R AE1 B AH0 T",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "correct"
   },
   {
     "file": "rabbit_r_as_w.wav",
     "word": "rabbit",
-    "realised": "W AE1 B AH0 T",
+    "realized": "W AE1 B AH0 T",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "error",
     "position": 0
@@ -40,14 +40,14 @@
   {
     "file": "leaf_correct.wav",
     "word": "leaf",
-    "realised": "L IY1 F",
+    "realized": "L IY1 F",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "correct"
   },
   {
     "file": "leaf_l_as_w.wav",
     "word": "leaf",
-    "realised": "W IY1 F",
+    "realized": "W IY1 F",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "error",
     "position": 0
@@ -55,14 +55,14 @@
   {
     "file": "spoon_correct.wav",
     "word": "spoon",
-    "realised": "S P UW1 N",
+    "realized": "S P UW1 N",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "correct"
   },
   {
     "file": "spoon_cluster_reduced.wav",
     "word": "spoon",
-    "realised": "P UW1 N",
+    "realized": "P UW1 N",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "error",
     "position": 0
@@ -70,14 +70,14 @@
   {
     "file": "banana_correct.wav",
     "word": "banana",
-    "realised": "B AH0 N AE1 N AH0",
+    "realized": "B AH0 N AE1 N AH0",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "correct"
   },
   {
     "file": "banana_syllable_dropped.wav",
     "word": "banana",
-    "realised": "N AE1 N AH0",
+    "realized": "N AE1 N AH0",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "error",
     "position": 0
@@ -85,14 +85,14 @@
   {
     "file": "strawberry_correct.wav",
     "word": "strawberry",
-    "realised": "S T R AO1 B EH2 R IY0",
+    "realized": "S T R AO1 B EH2 R IY0",
     "voice": "en_US-libritts_r-medium:12",
     "kind": "correct"
   },
   {
     "file": "tomato_gb.wav",
     "word": "tomato",
-    "realised": "T AH0 M AA1 T OW2",
+    "realized": "T AH0 M AA1 T OW2",
     "voice": "en_GB-vctk-medium:5",
     "kind": "correct",
     "variant": "us-2"

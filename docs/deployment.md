@@ -41,7 +41,7 @@ APP_ENV=production SECRET_KEY=... docker compose up -d --build
       process (default 2). Scale horizontally with more backend replicas; models load per process (~1 GB RAM).
 - [ ] Run `alembic upgrade head` as a release step if you disable `AUTO_MIGRATE` for multi-replica deploys.
 - [ ] Logs and metrics: uvicorn access logs, analysis `processing_ms` in results; add OpenTelemetry if needed.
-- [ ] Legal: licence review (Allosaurus GPL-3.0, voice CC BY attributions, see THIRD_PARTY.md), privacy
+- [ ] Legal: license review (Allosaurus GPL-3.0, voice CC BY attributions, see THIRD_PARTY.md), privacy
       notice, data processing agreement with the LLM provider if feedback is AI-generated.
 - [ ] Do not present scores as clinical results (the UI and API carry disclaimers; keep them).
 

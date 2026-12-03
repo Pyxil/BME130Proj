@@ -1,3 +1,5 @@
+import panda from "../assets/panda.svg";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Alert, Button, Card } from "../components/ui";
@@ -41,7 +43,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Settings</h1>
+      <WoodlandHeading companion={panda} title="Settings" description="Choose how examples sound and manage your recordings." />
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       <Card className="space-y-5">
         <h2 className="text-xl font-bold">Profile</h2>
@@ -78,7 +80,7 @@ export default function SettingsPage() {
             <span className="block text-lg font-bold">Save my recordings</span>
             <span className="text-slate-700 dark:text-slate-300">
               Off by default. When on, your recordings are stored on the server so you can replay them in History.
-              When off, audio is analysed and then discarded; only scores are kept.
+              When off, audio is analyzed and then discarded; only scores are kept.
             </span>
           </span>
         </label>

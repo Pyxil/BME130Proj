@@ -4,7 +4,7 @@ Priority for each (word, variant):
 
 1. A human recording ``data/reference_audio/<word>[_<variant>].wav`` (best:
    e.g. recorded by a speech-language pathologist).
-2. Piper neural TTS synthesised from the variant's phonemes.
+2. Piper neural TTS synthesized from the variant's phonemes.
 3. espeak-ng formant synthesis from the word text (robotic but always works
    when espeak-ng is installed).
 

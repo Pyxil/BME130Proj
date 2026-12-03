@@ -33,7 +33,7 @@ TypeScript types are generated from the OpenAPI file (`npm run gen:api`); CI fai
 | GET | `/api/sessions/{id}` | Session progress (per-word attempts, best score, status) |
 | POST | `/api/sessions/{id}/advance` | Next word (or `{current_index}`); completes after the last word |
 | POST | `/api/sessions/{id}/complete` | Mark completed |
-| POST | `/api/pronunciation/analyze` | **Upload and analyse** (multipart) -> `AttemptOut` |
+| POST | `/api/pronunciation/analyze` | **Upload and analyze** (multipart) -> `AttemptOut` |
 | GET | `/api/attempts` | History (`word_id`, `limit`, `offset`) |
 | GET | `/api/attempts/{id}` | Attempt with full analysis and stored feedback |
 | GET / DELETE | `/api/attempts/{id}/recording` | Play / delete a stored recording |
@@ -41,7 +41,7 @@ TypeScript types are generated from the OpenAPI file (`npm run gen:api`); CI fai
 | GET | `/api/health` | Liveness |
 | GET | `/api/system/status` | Engine, calibration, weights, feedback mode, TTS voices, word count |
 
-## Upload and analyse
+## Upload and analyze
 
 ```bash
 curl -X POST http://localhost:8000/api/pronunciation/analyze \
@@ -51,7 +51,7 @@ curl -X POST http://localhost:8000/api/pronunciation/analyze \
 
 - `audio`: 16 kHz mono 16-bit WAV preferred (what the web client sends); WebM/OGG/MP3/MP4 accepted if the
   server has ffmpeg. Max 2 MB. 415 for non-audio, 413 for too large, 422 if the word is not in the session.
-- `store_recording` is honoured only if the user consented in settings.
+- `store_recording` is honored only if the user consented in settings.
 
 ### `AnalysisResult` (abridged; recorded from the end-to-end test, "mirror" said with /r/ -> /w/)
 
@@ -129,7 +129,7 @@ as a `substitution` or `deletion` issue with `phoneme` and `realized_as`.
 
 ```json
 {
-  "summary": "'mirror' scored 69/100. Let's practise the sounds below.",
+  "summary": "'mirror' scored 69/100. Let's practice the sounds below.",
   "recommendations": [
     {"issue_id": "ph2-substitution",
      "tip": "Focus on the /r/ sound (r as in 'red'). It may have sounded more like /w/.",

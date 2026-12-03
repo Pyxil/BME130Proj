@@ -53,8 +53,8 @@ def temporal_score(speech_duration: float, reference_duration: float | None,
                    tempo_deviation: float | None) -> tuple[float | None, TimingReport]:
     """Score speaking rate and rhythm against the reference.
 
-    Slow, careful speech is *not* penalised up to 2.2x the reference duration,
-    because practising slowly is a common therapy strategy.
+    Slow, careful speech is *not* penalized up to 2.2x the reference duration,
+    because practicing slowly is a common therapy strategy.
     """
     report = TimingReport(speech_duration_s=round(speech_duration, 3))
     if reference_duration is None or reference_duration <= 0:

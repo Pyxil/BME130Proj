@@ -40,7 +40,7 @@
           "title": "Score"
         },
         "weight": {
-          "description": "Configured weight (renormalised over available components).",
+          "description": "Configured weight (renormalized over available components).",
           "title": "Weight",
           "type": "number"
         }
@@ -297,7 +297,7 @@
             }
           ],
           "default": null,
-          "description": "Accepted allophone/accent realisation that explained the audio better, if any.",
+          "description": "Accepted allophone/accent realization that explained the audio better, if any.",
           "title": "Accepted Variant"
         },
         "arpabet": {

@@ -529,7 +529,7 @@
             "title": "Score"
           },
           "weight": {
-            "description": "Configured weight (renormalised over available components).",
+            "description": "Configured weight (renormalized over available components).",
             "title": "Weight",
             "type": "number"
           }
@@ -983,7 +983,7 @@
                 "type": "null"
               }
             ],
-            "description": "Accepted allophone/accent realisation that explained the audio better, if any.",
+            "description": "Accepted allophone/accent realization that explained the audio better, if any.",
             "title": "Accepted Variant"
           },
           "arpabet": {
@@ -1481,7 +1481,8 @@
               "medium",
               "hard",
               "phoneme",
-              "missed"
+              "missed",
+              "protocol"
             ],
             "title": "Mode",
             "type": "string"
@@ -1501,6 +1502,7 @@
           },
           "size": {
             "default": 10,
+            "description": "Number of words (ignored for mode='protocol', which uses the fixed list)",
             "maximum": 30.0,
             "minimum": 3.0,
             "title": "Size",
@@ -1540,7 +1542,7 @@
             "type": "integer"
           },
           "focus_phonemes": {
-            "description": "Sounds the adaptive planner is prioritising.",
+            "description": "Sounds the adaptive planner is prioritizing.",
             "items": {
               "type": "string"
             },
@@ -1559,7 +1561,8 @@
               "medium",
               "hard",
               "phoneme",
-              "missed"
+              "missed",
+              "protocol"
             ],
             "title": "Mode",
             "type": "string"
@@ -1661,7 +1664,8 @@
               "medium",
               "hard",
               "phoneme",
-              "missed"
+              "missed",
+              "protocol"
             ],
             "title": "Mode",
             "type": "string"

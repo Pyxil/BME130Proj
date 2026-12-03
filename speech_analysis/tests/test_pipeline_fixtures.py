@@ -48,16 +48,16 @@ PAIRS = [
 ]
 
 
-@pytest.mark.parametrize("good,bad,pos,realised", PAIRS)
-def test_error_scores_lower_than_correct(good, bad, pos, realised):
+@pytest.mark.parametrize("good,bad,pos,realized", PAIRS)
+def test_error_scores_lower_than_correct(good, bad, pos, realized):
     g, b = run(good), run(bad)
     assert g.status == b.status == "assessed"
     assert b.phoneme_scores[pos].score < g.phoneme_scores[pos].score
     assert b.overall_score < g.overall_score
     assert b.rating != "mastered" and b.phonetically_accurate is False
     assert any(i.position == pos for i in b.identified_issues) or b.phoneme_scores[pos].status != "good"
-    if realised:
-        assert b.phoneme_scores[pos].likely_realization == realised
+    if realized:
+        assert b.phoneme_scores[pos].likely_realization == realized
 
 
 @pytest.mark.parametrize("name", ["rabbit_correct.wav", "butterfly_correct_us.wav", "spoon_correct.wav",

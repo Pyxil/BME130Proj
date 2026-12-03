@@ -1,6 +1,6 @@
 # SayItRight: AI-assisted pronunciation practice
 
-A web application for practising English pronunciation word by word. The app
+A web application for practicing English pronunciation word by word. The app
 shows a word, plays a reference pronunciation, records the user, compares the
 recording with standard recordings using **signals-and-systems analysis** (FFT,
 MFCCs, energy, pitch, dynamic time warping), scores it 0-100, shows which part
@@ -83,7 +83,7 @@ signal processing and are compared.
 
 1. **Quality gate.** Recordings that are silent, too quiet, clipped, noisy or cut off are rejected with a specific message.
 2. **Front end.** High-pass filter (removes hum), 25 ms Hamming frames every 10 ms, FFT. Per frame: MFCCs
-   with cepstral mean/variance normalisation (cancels the microphone's filter), loudness, zero-crossing
+   with cepstral mean/variance normalization (cancels the microphone's filter), loudness, zero-crossing
    rate, band energies, and pitch by autocorrelation.
 3. **Alignment.** Dynamic time warping lines the recording up with each standard, so speaking rate is not
    an error; a small frequency-warp search adapts to voice size (children and adults). The closest
@@ -127,8 +127,8 @@ scripts/           setup, model download, evaluation, calibration, word DB build
 - [docs/roadmap.md](docs/roadmap.md) and [docs/task_breakdown.md](docs/task_breakdown.md): planning
 - [TEAM_GUIDE.md](TEAM_GUIDE.md) and [CONTRIBUTING.md](CONTRIBUTING.md): how the team works
 
-## Licences and attribution
+## Licenses and attribution
 
-The project licence has not been chosen yet. Third-party components and their licences
+The project license has not been chosen yet. Third-party components and their licenses
 (Allosaurus GPL-3.0, Piper voices CC BY 4.0, CMUdict BSD, speechocean762 CC BY 4.0, ...) are
 listed in [THIRD_PARTY.md](THIRD_PARTY.md). Check them before distributing builds.

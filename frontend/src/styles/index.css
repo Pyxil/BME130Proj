@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-/* Design tokens. Colours meet WCAG AA contrast for text on their intended backgrounds. */
+/* Design tokens. Colors meet WCAG AA contrast for text on their intended backgrounds. */
 @theme {
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-sans: "Atkinson Hyperlegible", "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ipa: "Noto Sans", "Charis SIL", "Doulos SIL", "Lucida Sans Unicode", ui-sans-serif, sans-serif;
 
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-200: #99f6e4;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-brand-900: #134e4a;
+  --color-brand-50: #f5f7ef;
+  --color-brand-100: #e5ebd9;
+  --color-brand-200: #d1debc;
+  --color-brand-500: #778761;
+  --color-brand-600: #556b50;
+  --color-brand-700: #344e40;
+  --color-brand-800: #2a3e33;
+  --color-brand-900: #202f29;
 
   --color-good: #047857;
   --color-fair: #b45309;
   --color-poor: #be123c;
-  --color-record: #e11d48;
+  --color-record: #92422d;
 }
 
 @layer base {
@@ -28,6 +29,9 @@
     @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
     font-size: 1.0625rem;
     line-height: 1.6;
+  }
+  h1, h2, legend {
+    font-family: var(--font-display);
   }
   /* Highly visible keyboard focus for accessibility */
   :focus-visible {
@@ -67,7 +71,7 @@
   --chart-axis: #475569;
   --chart-surface: #ffffff;
   /* Recording vs. standard (validated: light ΔE 15.7 CVD / 16.4 normal; dark 16.1 / 17.1; all >= 3:1).
-     Tritan separation is low, so the standard's line is also dashed and both lines are labelled. */
+     Tritan separation is low, so the standard's line is also dashed and both lines are labeled. */
   --chart-you: #0d9488;
   --chart-standard: #2a78d6;
 }
@@ -80,5 +84,45 @@
     --chart-surface: #0f172a;
     --chart-you: #13a898;
     --chart-standard: #3987e5;
+  }
+}
+
+@layer components {
+  .studio-shell {
+    background: #f6f4ed;
+    color: #252c27;
+  }
+  .studio-heading {
+    font: 400 clamp(2.35rem, 5vw, 4rem)/1.12 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .studio-player {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    color: #f9f6e9;
+    background: #212e2b;
+    border-radius: 1.125rem;
+  }
+  .studio-word {
+    font: 400 clamp(3rem, 7vw, 6rem)/1.04 var(--font-display);
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  .studio-replay {
+    min-height: 2.75rem;
+    border-radius: 2rem;
+    padding: .55rem 1.2rem;
+    background: #e4ebce;
+    color: #21332b;
+    font-weight: 600;
+  }
+  .studio-replay:hover { background: #f4f7e8; }
+  @media (prefers-color-scheme: dark) {
+    .studio-shell { background: #151d1b; color: #f6f4ed; }
+    .studio-player { background: #243632; }
   }
 }

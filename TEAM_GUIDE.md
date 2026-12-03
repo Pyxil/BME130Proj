@@ -23,7 +23,7 @@ Ownership is enforced with `.github/CODEOWNERS` (replace the placeholder team ha
 
 **Interface rule:** teams integrate only through contracts:
 `speech_analysis/contracts.py`, `ai_feedback/contracts.py`, `backend/schemas` -> `docs/openapi.json`.
-Changing a contract requires a PR labelled `contract-change`, approval from every consuming team,
+Changing a contract requires a PR labeled `contract-change`, approval from every consuming team,
 regenerated artifacts (`python scripts/dev.py contracts`) and a CHANGELOG entry. Additive, optional fields
 are non-breaking; renames/removals bump `CONTRACT_VERSION`'s major version.
 
@@ -70,7 +70,7 @@ See the table in [docs/development_guide.md](docs/development_guide.md#tests). G
 - User-visible or contract changes: `CHANGELOG.md`.
 - Design decisions: a short ADR in `docs/adr/NNNN-title.md` (context, options, decision, consequences).
 - API: docstrings on routes/schemas feed OpenAPI automatically; update `docs/api_documentation.md` for
-  behaviour changes.
+  behavior changes.
 - Validation numbers live only in `docs/validation.md` + `docs/validation_results.json` (no copies elsewhere
   except the README summary).
 

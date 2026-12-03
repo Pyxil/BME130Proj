@@ -3,7 +3,7 @@
 We feed Piper *phonemes* rather than text: each pronunciation variant in the
 word database is converted from ARPAbet to espeak-style IPA, the phoneme
 alphabet Piper voices were trained on.  This guarantees that the reference
-audio realises exactly the variant being scored (e.g. British vs American
+audio realizes exactly the variant being scored (e.g. British vs American
 "tomato") without needing espeak-ng at runtime.
 
 Voices are downloaded by ``scripts/download_models.py`` into
@@ -92,7 +92,7 @@ class PiperVoice:
 
     def synthesize_ipa(self, ipa: str, speaker_id: int = 0, length_scale: float = 1.0,
                        noise_scale: float | None = None, noise_w: float | None = None) -> np.ndarray:
-        """Synthesise espeak-IPA phonemes; returns float32 audio at ``sample_rate``."""
+        """Synthesize espeak-IPA phonemes; returns float32 audio at ``sample_rate``."""
         inf = self.config.get("inference", {})
         scales = np.array(
             [

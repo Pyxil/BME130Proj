@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Calibrate the DTW-cost -> acoustic-similarity mapping.
 
-For a sample of practice words we synthesise renditions with *held-out* TTS
+For a sample of practice words we synthesize renditions with *held-out* TTS
 speakers (not the reference voices), compute the pipeline's best DTW cost
 against the references of (a) the same word and (b) a different word with
 the same syllable count, and fit a 1-D logistic regression

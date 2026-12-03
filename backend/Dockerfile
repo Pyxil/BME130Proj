@@ -26,7 +26,7 @@ COPY data/reference_audio ./data/reference_audio
 COPY scripts ./scripts
 
 # INSTALL_ML=true installs CPU-only PyTorch + Allosaurus (phoneme-level scoring);
-# false gives a small image that runs the clearly-labelled acoustic baseline.
+# false gives a small image that runs the clearly-labeled acoustic baseline.
 # DOWNLOAD_MODELS=true fetches the Allosaurus model and Piper voices from their GitHub releases.
 ARG INSTALL_ML=false
 ARG DOWNLOAD_MODELS=true

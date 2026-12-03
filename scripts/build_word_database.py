@@ -114,7 +114,7 @@ def features_for(arpabet: list[str], focus: list[str]) -> list[dict]:
                           "description": f"Diphthong /{ipa_for(arpabet[i])}/ (gliding vowel)"})
         if base == "ER":
             feats.append({"type": "r_colored_vowel", "positions": [i], "phonemes": [ipa_for(arpabet[i])],
-                          "description": f"R-coloured vowel /{ipa_for(arpabet[i])}/"})
+                          "description": f"R-colored vowel /{ipa_for(arpabet[i])}/"})
     for f in focus:
         pos = [i for i, p in enumerate(arpabet) if base_phone(p) == f]
         if pos:
@@ -206,7 +206,7 @@ def build() -> dict:
             "us_pronunciations": "CMU Pronouncing Dictionary (BSD-2-Clause) with manual overrides",
             "gb_pronunciations": "espeak-ng en-gb phonemizer (converted to ARPAbet), with manual overrides",
             "reference_audio": "Human recording in data/reference_audio/<word>.wav if present, otherwise neural TTS "
-                               "(Piper) synthesised from each variant's phonemes, otherwise espeak-ng/browser TTS.",
+                               "(Piper) synthesized from each variant's phonemes, otherwise espeak-ng/browser TTS.",
         },
         "words": words,
     }

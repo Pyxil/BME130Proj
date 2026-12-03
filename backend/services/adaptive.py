@@ -1,9 +1,9 @@
 """Adaptive exercise selection.
 
 The planner estimates a *weakness* for every phoneme from the user's recent
-phoneme scores (exponentially weighted, shrunk towards a neutral prior when
+phoneme scores (exponentially weighted, shrunk toward a neutral prior when
 there is little data) and ranks words by how much practice they give on weak
-sounds.  Mastered words are de-prioritised, words never tried get a small
+sounds.  Mastered words are de-prioritized, words never tried get a small
 novelty bonus, and difficulty follows the user's recent average.
 
 All constants are product heuristics, configurable here and documented in
@@ -12,9 +12,11 @@ docs/architecture.md; they are not clinical rules.
 
 from __future__ import annotations
 
+import json
 import random
 from collections import defaultdict
 from datetime import UTC, datetime
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -28,7 +30,7 @@ DIFFICULTY_ORDER = {"easy": 0, "medium": 1, "hard": 2}
 
 
 def phoneme_weakness(db: Session, user_id: int, limit: int = 1500) -> dict[str, float]:
-    """0 (no difficulty) .. 1 (consistently poor) for each phoneme the user has practised."""
+    """0 (no difficulty) .. 1 (consistently poor) for each phoneme the user has practiced."""
     rows = db.execute(
         select(AttemptPhoneme.phoneme, AttemptPhoneme.score, AttemptPhoneme.created_at)
         .where(AttemptPhoneme.user_id == user_id)
@@ -100,11 +102,25 @@ def word_priority(word: Word, weakness: dict[str, float], hist: dict[int, dict],
     return score
 
 
+PROTOCOL_FILE = Path(__file__).resolve().parents[2] / "data" / "test_protocol.json"
+
+
+def protocol_words() -> list[str]:
+    """The fixed test-protocol word list (data/test_protocol.json), in presentation order."""
+    return json.loads(PROTOCOL_FILE.read_text(encoding="utf-8"))["words"]
+
+
 def plan_words(db: Session, user: User, mode: str, phoneme: str | None, size: int,
                rng: random.Random | None = None) -> list[int]:
     rng = rng or random.Random()
     words = db.execute(select(Word)).scalars().all()
     hist = _word_history(db, user.id)
+    if mode == "protocol":  # fixed list and order, so results are comparable between people and sessions
+        by_name = {w.word.lower(): w.id for w in words}
+        missing = [n for n in protocol_words() if n.lower() not in by_name]
+        if missing:
+            raise ValueError(f"test-protocol words missing from the word database: {missing}")
+        return [by_name[n.lower()] for n in protocol_words()]
     if mode in {"easy", "medium", "hard"}:
         pool = [w for w in words if w.difficulty == mode]
         rng.shuffle(pool)

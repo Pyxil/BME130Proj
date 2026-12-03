@@ -1,3 +1,5 @@
+import elephant from "../assets/elephant.svg";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
 import { Link } from "react-router-dom";
@@ -16,14 +18,14 @@ export default function HistoryPage() {
   if (!data) return <Spinner label="Loading history…" />;
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Your attempts</h1>
+      <WoodlandHeading companion={elephant} title="Your attempts" description="Pick a word to see how it went." />
       {data.items.length === 0 ? (
-        <Alert>No attempts yet. <Link className="font-bold underline" to="/practice">Start practising</Link>.</Alert>
+        <Alert>Your words will appear here after you practice. <Link className="font-bold underline" to="/practice">Start practicing</Link>.</Alert>
       ) : (
-        <Card className="overflow-x-auto p-0 sm:p-0">
+        <Card className="relative overflow-x-auto p-0 sm:p-0">
           <table className="w-full text-left">
             <caption className="sr-only">Previous attempts, newest first</caption>
-            <thead className="bg-slate-50 text-sm text-slate-600 dark:bg-slate-950 dark:text-slate-400">
+            <thead className="bg-brand-50 text-sm text-slate-600 dark:bg-brand-900 dark:text-brand-100">
               <tr>
                 <th scope="col" className="px-4 py-3">When</th>
                 <th scope="col" className="px-4 py-3">Word</th>

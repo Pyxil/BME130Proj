@@ -1,6 +1,6 @@
 # Third-party components and data
 
-| Component | Use | Licence | Notes |
+| Component | Use | License | Notes |
 |---|---|---|---|
 | [Allosaurus](https://github.com/xinjli/allosaurus) + `eng2102` model | Phone recognition (default engine) | GPL-3.0 | Optional dependency (`.[ml]`); review GPL obligations before distributing builds |
 | [Piper](https://github.com/rhasspy/piper) voices via [sherpa-onnx releases](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) | Reference pronunciation audio | Voice-specific | Defaults: `en_US-libritts_r-medium` (LibriTTS-R, CC BY 4.0), `en_GB-vctk-medium` (VCTK, CC BY 4.0). Attribution required |

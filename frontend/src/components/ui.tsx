@@ -17,7 +17,7 @@ export function Button({
   const sizes = size === "lg" ? "min-h-14 px-6 text-lg" : "min-h-12 px-5 text-base";
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-colors disabled:cursor-not-allowed ${sizes} ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed ${sizes} ${VARIANTS[variant]} ${className}`}
       {...rest}
     >
       {children}
@@ -29,7 +29,7 @@ export function Card({ children, className = "", as: Tag = "section", ...rest }:
   children: ReactNode; className?: string; as?: "section" | "div" | "article"; "aria-labelledby"?: string;
 }) {
   return (
-    <Tag className={`rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6 dark:bg-slate-900 dark:ring-slate-800 ${className}`} {...rest}>
+    <Tag className={`rounded-2xl bg-[#fffef9] p-5 ring-1 ring-[#d5d8ca] sm:p-6 dark:bg-slate-900 dark:ring-slate-800 ${className}`} {...rest}>
       {children}
     </Tag>
   );

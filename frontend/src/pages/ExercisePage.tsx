@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import rabbit from "../assets/rabbit.svg";
+import owl from "../assets/owl.svg";
 import { RecordButton } from "../components/RecordButton";
 import { ResultsPanel } from "../components/ResultsPanel";
 import { Alert, Badge, Button, Card, Spinner } from "../components/ui";
@@ -128,64 +130,80 @@ export default function ExercisePage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-lg font-bold" aria-live="polite">Word {position} of {session.total_words}</p>
+        <h2 className="studio-heading">Practice studio</h2>
+        <p className="text-sm font-semibold tracking-wide" aria-live="polite">Word {position} of {session.total_words}</p>
         {session.focus_phonemes && session.focus_phonemes.length > 0 && (
           <Badge tone="brand">Focusing on <span className="ipa ml-1">{session.focus_phonemes.map((p) => `/${p}/`).join(" ")}</span></Badge>
         )}
       </div>
-      <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar"
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar"
         aria-valuemin={1} aria-valuemax={session.total_words} aria-valuenow={position} aria-label="Session progress">
-        <div className="h-3 rounded-full bg-brand-600 transition-all" style={{ width: `${(position / session.total_words) * 100}%` }} />
+        <div className="h-1.5 rounded-full bg-brand-600 transition-all" style={{ width: `${(position / session.total_words) * 100}%` }} />
       </div>
 
-      <Card className="space-y-8">
-        <WordCard word={word} />
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button variant="secondary" size="lg" onClick={() => hear(false)} aria-keyshortcuts="h">
-            🔊 Hear pronunciation
-          </Button>
-          <Button variant="ghost" size="lg" onClick={() => hear(true)} aria-keyshortcuts="Shift+h">
-            🐢 Slowly
-          </Button>
-        </div>
-
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section className="studio-player">
+          <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#c3cdbe]">Listen to the word</p>
+          <WordCard word={word} />
+          <div className="flex flex-wrap items-center gap-3">
+            <button className="studio-replay" onClick={() => hear(false)} aria-keyshortcuts="h">
+              ▶ Hear pronunciation
+            </button>
+            <button className="min-h-12 rounded-full px-4 text-sm font-semibold underline underline-offset-4" onClick={() => hear(true)} aria-keyshortcuts="Shift+h">
+              Slowly
+            </button>
+          </div>
+        </section>
         {phase !== "results" && (
-          <div className="space-y-4">
+          <section className="min-w-0 space-y-5 rounded-2xl border border-brand-200 p-6 dark:border-brand-800 sm:p-8">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-4xl">Your turn</h2>
+              <img src={rabbit} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
+            </div>
             <RecordButton state={recorder.state} disabled={phase === "analyzing"}
               onStart={() => void recorder.start()} onStop={recorder.stop} />
             <Waveform analyser={recorder.analyser} active={recording} />
             <p className="text-center text-slate-700 dark:text-slate-300" aria-live="polite">
               {recorder.state === "requesting" && "Waiting for microphone permission…"}
               {recording && `Recording… say "${word.word}" (${seconds}s). Recording stops automatically when you pause.`}
-              {recorder.state === "idle" && phase === "ready" && "Press Record, wait a moment, then say the word."}
+              {recorder.state === "idle" && phase === "ready" && "When you’re ready, press Record. Then say the word out loud."}
             </p>
             {recorder.error && <Alert kind="error" title="Microphone problem">{recorder.error}</Alert>}
             {analyzeError && <Alert kind="error" title="Analysis failed">{analyzeError}</Alert>}
             {phase === "analyzing" && (
-              <div className="flex justify-center"><Spinner label="Analysing your pronunciation…" /></div>
+              <div className="flex justify-center"><Spinner label="Analyzing your pronunciation…" /></div>
             )}
-          </div>
+          </section>
         )}
-      </Card>
+        {phase === "results" && attempt && (
+          <section className="min-w-0 space-y-5 self-start p-4 sm:p-8">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-4xl">Listen back</h2>
+              <img src={owl} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                {recorder.recording && (
+                  <Button variant="ghost" onClick={() => reference.playUrl(recorder.recording!.url)}>▶ My recording</Button>
+                )}
+                <Button variant="ghost" onClick={() => hear(false)}>▶ Example</Button>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="secondary" size="lg" onClick={resetAttempt} aria-keyshortcuts="t">↻ Try again</Button>
+                <Button size="lg" onClick={() => void next()} disabled={advancing} aria-keyshortcuts="n">
+                  {position >= session.total_words ? "Finish session" : "Next word →"}
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+      </div>
 
       {phase === "results" && attempt && (
         <Card className="space-y-6">
           <ResultsPanel result={attempt.analysis} feedback={feedback} feedbackLoading={feedbackLoading}
             feedbackError={feedbackError} wordBest={attempt.word_best_score} />
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
-            <div className="flex flex-wrap gap-2">
-              {recorder.recording && (
-                <Button variant="ghost" onClick={() => reference.playUrl(recorder.recording!.url)}>▶ My recording</Button>
-              )}
-              <Button variant="ghost" onClick={() => hear(false)}>▶ Example</Button>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button variant="secondary" size="lg" onClick={resetAttempt} aria-keyshortcuts="t">↻ Try again</Button>
-              <Button size="lg" onClick={() => void next()} disabled={advancing} aria-keyshortcuts="n">
-                {position >= session.total_words ? "Finish session" : "Next word →"}
-              </Button>
-            </div>
-          </div>
+
         </Card>
       )}
 

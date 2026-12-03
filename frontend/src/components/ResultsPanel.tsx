@@ -42,7 +42,7 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
             {result.word_recognized != null && (
               <Badge tone={result.word_recognized ? "good" : "slate"}>
                 {result.word_recognized
-                  ? (signalMode ? "Matched the word ✓" : "Word recognised ✓")
+                  ? (signalMode ? "Matched the word ✓" : "Word recognized ✓")
                   : `${signalMode ? "Closest match" : "Heard as"} "${result.recognized_word ?? "?"}"`}
               </Badge>
             )}
@@ -112,7 +112,7 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
           {result.engine.phoneme_level ? "phoneme-level scoring"
             : signalMode ? "signal comparison with standard recordings (no speech-recognition model)"
               : "acoustic-only baseline (no phoneme scores)"} ·
-          analysed in {(result.processing_ms / 1000).toFixed(1)} s
+          analyzed in {(result.processing_ms / 1000).toFixed(1)} s
         </p>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{result.disclaimer}</p>
       </details>

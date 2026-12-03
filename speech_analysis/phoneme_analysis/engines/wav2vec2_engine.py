@@ -1,4 +1,4 @@
-"""wav2vec 2.0 phoneme recogniser (espeak IPA vocabulary) as a CTC engine.
+"""wav2vec 2.0 phoneme recognizer (espeak IPA vocabulary) as a CTC engine.
 
 Default model: ``facebook/wav2vec2-lv-60-espeak-cv-ft`` (Xu et al., 2021;
 Apache-2.0), a 300M-parameter model fine-tuned for phoneme recognition with

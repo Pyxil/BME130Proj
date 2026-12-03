@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112">
+  <ellipse cx="56" cy="56.5" rx="52" ry="50.5" fill="#E3E9D3" />
+  <ellipse cx="55.5" cy="90.5" rx="44.5" ry="12.5" fill="#C2CEAA" />
+  <ellipse cx="49" cy="34" rx="5" ry="13" fill="#C7913D" transform="rotate(-34 49 34)" />
+  <ellipse cx="57" cy="32" rx="5" ry="12" fill="#D8AB4B" transform="rotate(14 57 32)" />
+  <ellipse cx="56" cy="66" rx="34" ry="32" fill="#E7B954" />
+  <ellipse cx="29" cy="72" rx="8" ry="14" fill="#D4A34A" transform="rotate(-29 29 72)" />
+  <ellipse cx="83" cy="72" rx="8" ry="14" fill="#D4A34A" transform="rotate(29 83 72)" />
+  <ellipse cx="44" cy="58" rx="2.7" ry="3.6" fill="#28392F" />
+  <ellipse cx="68" cy="58" rx="2.7" ry="3.6" fill="#28392F" />
+  <ellipse cx="34" cy="67" rx="6" ry="3" fill="#EDB096" transform="rotate(-9 34 67)" />
+  <ellipse cx="78" cy="67" rx="6" ry="3" fill="#EDB096" transform="rotate(9 78 67)" />
+  <polygon points="48,67 56,63 64,67 56,73" fill="#AD613D" />
+  <ellipse cx="43" cy="96" rx="7" ry="2.9" fill="#AD613D" />
+  <ellipse cx="69" cy="96" rx="7" ry="2.9" fill="#AD613D" />
+</svg>

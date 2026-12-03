@@ -1,3 +1,5 @@
+import lion from "../assets/lion.svg";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +11,7 @@ import type { SessionOut } from "../types";
 export function SessionSummaryView({ session, onNew }: { session: SessionOut; onNew: () => void }) {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
-  const practiseMissed = async () => {
+  const practiceMissed = async () => {
     setBusy(true);
     try {
       const s = await api.createSession({ mode: "missed", size: 10 });
@@ -19,14 +21,14 @@ export function SessionSummaryView({ session, onNew }: { session: SessionOut; on
     }
   };
   const mastered = session.words.filter((w) => w.status === "mastered").length;
+  const words = session.total_words === 1 ? "word" : "words";
+  const summary = `You practiced ${session.words_attempted} of ${session.total_words} ${words}.`;
   return (
     <Card className="space-y-6">
+      <WoodlandHeading companion={lion} title="Session complete"
+        description={mastered > 0 ? `${summary} You mastered ${mastered}!` : summary} />
       <div className="flex flex-col items-center gap-4 text-center">
-        <h1 className="text-3xl font-bold">Session complete 🎉</h1>
         <ScoreRing score={session.average_score != null ? Math.round(session.average_score) : null} label="Average best score" />
-        <p className="text-lg">
-          You practised {session.words_attempted} of {session.total_words} words and mastered {mastered}.
-        </p>
       </div>
       <ul className="divide-y divide-slate-100 dark:divide-slate-800">
         {session.words.map((w) => (
@@ -41,7 +43,7 @@ export function SessionSummaryView({ session, onNew }: { session: SessionOut; on
       </ul>
       <div className="flex flex-wrap justify-center gap-3">
         <Button size="lg" onClick={onNew}>Start a new session</Button>
-        <Button size="lg" variant="secondary" onClick={() => void practiseMissed()} disabled={busy}>Practise words to improve</Button>
+        <Button size="lg" variant="secondary" onClick={() => void practiceMissed()} disabled={busy}>Practice words to improve</Button>
         <Button size="lg" variant="ghost" onClick={() => navigate("/dashboard")}>View progress</Button>
       </div>
     </Card>

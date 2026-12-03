@@ -7,7 +7,7 @@ Score = weighted mean of the available measures (``SignalWeights``):
 * pitch contour       - aligned pitch movement in semitones (words with 2+ syllables);
 * minimal pairs       - is the recording closer to a common mistake ("wabbit") than to the word?
 * syllables           - loudness peaks counted in the recording vs. the expected syllables;
-* timing              - duration vs. the standard (slow, careful speech is not penalised).
+* timing              - duration vs. the standard (slow, careful speech is not penalized).
 
 Each part of the word (syllable, or start / vowel / end) gets its own spectral
 similarity; the part that differed most drives the feedback. The rating rules
@@ -207,7 +207,7 @@ def build_signal_result(
     if confidence < ct.inconclusive_below:
         return AnalysisResult(
             **base, status="inconclusive", needs_retry=True, overall_score=None,
-            retry_reason="We couldn't analyse this recording reliably. Please say the word once more, clearly, "
+            retry_reason="We couldn't analyze this recording reliably. Please say the word once more, clearly, "
                          "in a quiet place.")
 
     # -------------------------------------------------- rating and score caps

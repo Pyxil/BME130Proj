@@ -1,3 +1,5 @@
+import monkey from "../assets/monkey.svg";
+import { WoodlandHeading } from "../components/WoodlandHeading";
 import { useEffect, useState } from "react";
 import { RATING_LABEL, ratingTone } from "../components/format";
 import { Link, useNavigate } from "react-router-dom";
@@ -57,15 +59,15 @@ export default function DashboardPage() {
   if (data.total_attempts === 0) {
     return (
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold">Your progress</h1>
-        <Alert title="Nothing to show yet">Practise a few words and your progress will appear here. <Link className="font-bold underline" to="/practice">Start practising</Link></Alert>
+        <WoodlandHeading companion={monkey} title="Your progress" description="See the words and sounds you’ve been practicing." />
+        <Alert title="Your first practice">Practice a few words and your progress will appear here. <Link className="font-bold underline" to="/practice">Start practicing</Link></Alert>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Your progress</h1>
+      <WoodlandHeading companion={monkey} title="Your progress" description="See the words and sounds you’ve been practicing." />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Average accuracy" value={data.average_score != null ? `${Math.round(data.average_score)}` : "–"} sub="out of 100, scored attempts" />
         <StatTile label="Words completed" value={String(data.words_completed)} sub={`${data.words_mastered} mastered`} />
@@ -105,7 +107,7 @@ export default function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card aria-labelledby="sounds-h">
           <h2 id="sounds-h" className="text-xl font-bold">Sounds by accuracy</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Your weakest sounds first. Highlighted bars are below {NEEDS_WORK_BELOW} and worth practising.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Your weakest sounds first. Highlighted bars are below {NEEDS_WORK_BELOW} and worth practicing.</p>
           <div className="mt-4" style={{ height: Math.max(160, sounds.length * 30 + 30) }} role="img"
             aria-label={`Bar chart of average score per sound for ${sounds.length} sounds`}>
             <ResponsiveContainer width="100%" height="100%">
@@ -132,7 +134,7 @@ export default function DashboardPage() {
         </Card>
 
         <Card aria-labelledby="mis-h">
-          <h2 id="mis-h" className="text-xl font-bold">Most frequently mispronounced sounds</h2>
+          <h2 id="mis-h" className="text-xl font-bold">Sounds to practice next</h2>
           {data.most_mispronounced.length === 0 ? <p className="mt-2">No sound has been flagged yet. 👏</p> : (
             <ul className="mt-3 space-y-3">
               {data.most_mispronounced.map((s) => (
@@ -143,7 +145,7 @@ export default function DashboardPage() {
                     {s.common_substitution && <> · often sounded like <span className="ipa font-bold">/{s.common_substitution}/</span></>}
                   </span>
                   <Button variant="secondary" onClick={() => void api.createSession({ mode: "phoneme", phoneme: s.phoneme, size: 8 }).then((x) => navigate(`/practice/${x.id}`))}>
-                    Practise /{s.phoneme}/
+                    Practice /{s.phoneme}/
                   </Button>
                 </li>
               ))}
@@ -156,7 +158,7 @@ export default function DashboardPage() {
         <Card aria-labelledby="needs-h">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="needs-h" className="text-xl font-bold">Words that need more practice</h2>
-            {data.words_needing_practice.length > 0 && <Button onClick={() => void practiceMissed()}>Practise these</Button>}
+            {data.words_needing_practice.length > 0 && <Button onClick={() => void practiceMissed()}>Practice these</Button>}
           </div>
           {data.words_needing_practice.length === 0 ? <p className="mt-2">Every word you've tried is mastered. 🎉</p> : (
             <table className="mt-3 w-full text-left">

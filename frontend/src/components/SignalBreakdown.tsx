@@ -4,7 +4,7 @@ import { STATUS_STYLE, partShortLabel } from "./format";
 
 const AXIS = { stroke: "var(--chart-grid)", tick: { fill: "var(--chart-axis)", fontSize: 13 } };
 
-/** One chip per part of the word (syllable, or start / vowel / end), coloured by how well it matched. */
+/** One chip per part of the word (syllable, or start / vowel / end), colored by how well it matched. */
 function PartChips({ parts }: { parts: SignalPart[] }) {
   return (
     <ol className="flex flex-wrap gap-2" aria-label="How closely each part of the word matched the example">
