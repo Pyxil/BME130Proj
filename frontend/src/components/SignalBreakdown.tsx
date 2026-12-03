@@ -38,7 +38,7 @@ function CurveTooltip({ active, payload, edges, parts }: {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-lg bg-white px-3 py-2 text-sm shadow-lg ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
+    <div className="rounded-lg bg-white px-3 py-2 text-sm shadow-lg ring-1 ring-slate-200">
       <p className="font-bold">{partAt(p.t, edges, parts)} · {Math.round(p.t * 100)}% through the word</p>
       <p>You: {p.you} dB</p>
       <p>Example: {p.example} dB</p>
@@ -80,7 +80,7 @@ function LoudnessChart({ signal }: { signal: SignalAnalysis }) {
   const youAbove = last.you >= last.example;
   return (
     <div>
-      <div className="flex flex-wrap gap-4 text-sm text-slate-700 dark:text-slate-300">
+      <div className="flex flex-wrap gap-4 text-sm text-slate-700">
         <span><LineSwatch color="var(--chart-you)" /> Your recording</span>
         <span><LineSwatch dashed color="var(--chart-standard)" /> Example (standard)</span>
       </div>
@@ -105,12 +105,12 @@ function LoudnessChart({ signal }: { signal: SignalAnalysis }) {
         </ResponsiveContainer>
       </div>
       <details className="mt-2 text-sm">
-        <summary className="cursor-pointer text-slate-600 dark:text-slate-400">Show the numbers</summary>
+        <summary className="cursor-pointer text-slate-600">Show the numbers</summary>
         <table className="mt-2 w-full max-w-md text-left tabular-nums">
           <thead><tr className="text-slate-500"><th className="py-1">Position</th><th>Part</th><th>You</th><th>Example</th></tr></thead>
           <tbody>
             {rows.map((p) => (
-              <tr key={p.t} className="border-t border-slate-100 dark:border-slate-800">
+              <tr key={p.t} className="border-t border-slate-100">
                 <td className="py-1">{Math.round(p.t * 100)}%</td><td>{partAt(p.t, edges, parts)}</td>
                 <td>{p.you} dB</td><td>{p.example} dB</td>
               </tr>
@@ -133,9 +133,9 @@ export function SignalBreakdown({ signal, word }: { signal: SignalAnalysis; word
         <h3 id="parts-h" className="mb-2 text-lg font-bold">Part by part</h3>
         <PartChips parts={parts} />
       </div>
-      <div className="rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <div className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
         <h4 className="font-bold">Your recording vs. the example</h4>
-        <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mb-2 text-sm text-slate-600">
           Loudness over time, lined up with dynamic time warping, so speaking faster or slower does not count as a difference.
         </p>
         <LoudnessChart signal={signal} />
@@ -143,7 +143,7 @@ export function SignalBreakdown({ signal, word }: { signal: SignalAnalysis; word
           {mistakes.length > 0 && (
             <div>
               <h5 className="font-bold">Common mistakes checked</h5>
-              <p className="text-slate-600 dark:text-slate-400">Compared with generated recordings of each mistake (minimal pairs).</p>
+              <p className="text-slate-600">Compared with generated recordings of each mistake (minimal pairs).</p>
               <ul className="mt-1 space-y-0.5">
                 {mistakes.map((m) => (
                   <li key={`${m.kind}-${m.position}-${m.realized_as ?? ""}`}>
@@ -156,7 +156,7 @@ export function SignalBreakdown({ signal, word }: { signal: SignalAnalysis; word
           {closest.length > 0 && (
             <div>
               <h5 className="font-bold">Closest words</h5>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-slate-600">
                 {signal.target_rank === 1
                   ? `Of ${signal.words_compared} practice words, the recording matched "${word}" best.`
                   : signal.target_rank

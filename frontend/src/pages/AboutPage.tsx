@@ -126,7 +126,7 @@ export default function AboutPage() {
         </ol>
       </Card>
       <details>
-        <summary className="cursor-pointer py-3 font-semibold text-brand-800 dark:text-brand-200">See how scoring works</summary>
+        <summary className="cursor-pointer py-3 font-semibold text-brand-800">See how scoring works</summary>
         {signal ? <SignalHow /> : <PhonemeHow />}
       </details>
       <Card className="space-y-2">
@@ -139,7 +139,7 @@ export default function AboutPage() {
           history or your whole account at any time.</p>
       </Card>
       {status && (
-        <Card className="text-sm text-slate-600 dark:text-slate-400">
+        <Card className="text-sm text-slate-600">
           <p>System: analysis engine <strong>{eng?.name}</strong>{eng?.model ? ` (${eng.model})` : ""}
             {signal ? " - signal comparison with standard recordings, no speech-recognition model"
               : eng?.phoneme_level === false ? " - acoustic baseline only, no sound-level scores" : ""} · feedback mode{" "}

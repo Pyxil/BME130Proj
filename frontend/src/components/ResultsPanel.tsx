@@ -52,7 +52,7 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
             </Badge>
           </div>
           {result.matched_variant && (
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-slate-600">
               Compared with the <strong>{result.matched_variant.accent}</strong> pronunciation <span className="ipa">{result.matched_variant.ipa}</span>
               {wordBest != null && <> · your best on this word: <strong>{wordBest}</strong></>}
             </p>
@@ -70,7 +70,7 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
       {result.signal_analysis && <SignalBreakdown signal={result.signal_analysis} word={result.word} />}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <section aria-labelledby="improve-h" className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-800">
+        <section aria-labelledby="improve-h" className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
           <h3 id="improve-h" className="text-lg font-bold">Areas to improve</h3>
           {issues.length === 0 ? (
             <p className="mt-2">No problems were detected in this attempt. 🎉</p>
@@ -91,7 +91,7 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
         <FeedbackCard feedback={feedback} loading={feedbackLoading} error={feedbackError} />
       </div>
 
-      <details className="rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <details className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
         <summary className="cursor-pointer font-bold">How this score was calculated</summary>
         <table className="mt-3 w-full text-left text-sm">
           <thead>
@@ -99,7 +99,7 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
           </thead>
           <tbody>
             {(result.components ?? []).map((c) => (
-              <tr key={c.name} className="border-t border-slate-100 dark:border-slate-800">
+              <tr key={c.name} className="border-t border-slate-100">
                 <td className="py-1.5">{COMPONENT_LABEL[c.name] ?? c.name}</td>
                 <td>{c.available && c.score != null ? Math.round(c.score) : "not available"}</td>
                 <td>{Math.round(c.weight * 100)}%</td>
@@ -107,14 +107,14 @@ export function ResultsPanel({ result, feedback, feedbackLoading, feedbackError,
             ))}
           </tbody>
         </table>
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-3 text-sm text-slate-600">
           Engine: {result.engine.name}{result.engine.model ? ` (${result.engine.model})` : ""} ·{" "}
           {result.engine.phoneme_level ? "phoneme-level scoring"
             : signalMode ? "signal comparison with standard recordings (no speech-recognition model)"
               : "acoustic-only baseline (no phoneme scores)"} ·
           analyzed in {(result.processing_ms / 1000).toFixed(1)} s
         </p>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{result.disclaimer}</p>
+        <p className="mt-2 text-sm text-slate-600">{result.disclaimer}</p>
       </details>
     </div>
   );

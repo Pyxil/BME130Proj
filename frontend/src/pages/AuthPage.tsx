@@ -31,7 +31,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
     }
   };
 
-  const input = "mt-1 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg dark:border-slate-700 dark:bg-slate-900";
+  const input = "mt-1 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg";
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <WoodlandHeading title={mode === "login" ? "Welcome back" : "Create your account"}
@@ -54,7 +54,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
             <input id="password" type="password" required minLength={8} className={input} value={password}
               onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "login" ? "current-password" : "new-password"}
               aria-describedby="pw-help" />
-            <p id="pw-help" className="mt-1 text-sm text-slate-600 dark:text-slate-400">At least 8 characters.</p>
+            <p id="pw-help" className="mt-1 text-sm text-slate-600">At least 8 characters.</p>
           </div>
           {error && <Alert kind="error">{error}</Alert>}
           <Button type="submit" size="lg" className="w-full" disabled={busy}>
@@ -64,9 +64,9 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
       </Card>
       <p className="text-center">
         {mode === "login" ? (
-          <>New here? <Link to="/register" className="font-bold text-brand-800 underline dark:text-brand-200">Create an account</Link></>
+          <>New here? <Link to="/register" className="font-bold text-brand-800 underline">Create an account</Link></>
         ) : (
-          <>Already have an account? <Link to="/login" className="font-bold text-brand-800 underline dark:text-brand-200">Sign in</Link></>
+          <>Already have an account? <Link to="/login" className="font-bold text-brand-800 underline">Sign in</Link></>
         )}
       </p>
     </div>

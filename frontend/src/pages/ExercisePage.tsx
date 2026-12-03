@@ -136,7 +136,7 @@ export default function ExercisePage() {
           <Badge tone="brand">Focusing on <span className="ipa ml-1">{session.focus_phonemes.map((p) => `/${p}/`).join(" ")}</span></Badge>
         )}
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar"
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar"
         aria-valuemin={1} aria-valuemax={session.total_words} aria-valuenow={position} aria-label="Session progress">
         <div className="h-1.5 rounded-full bg-brand-600 transition-all" style={{ width: `${(position / session.total_words) * 100}%` }} />
       </div>
@@ -155,7 +155,7 @@ export default function ExercisePage() {
           </div>
         </section>
         {phase !== "results" && (
-          <section className="min-w-0 space-y-5 rounded-2xl border border-brand-200 p-6 dark:border-brand-800 sm:p-8">
+          <section className="min-w-0 space-y-5 rounded-2xl border border-brand-200 p-6 sm:p-8">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-4xl">Your turn</h2>
               <img src={rabbit} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
@@ -163,7 +163,7 @@ export default function ExercisePage() {
             <RecordButton state={recorder.state} disabled={phase === "analyzing"}
               onStart={() => void recorder.start()} onStop={recorder.stop} />
             <Waveform analyser={recorder.analyser} active={recording} />
-            <p className="text-center text-slate-700 dark:text-slate-300" aria-live="polite">
+            <p className="text-center text-slate-700" aria-live="polite">
               {recorder.state === "requesting" && "Waiting for microphone permission…"}
               {recording && `Recording… say "${word.word}" (${seconds}s). Recording stops automatically when you pause.`}
               {recorder.state === "idle" && phase === "ready" && "When you’re ready, press Record. Then say the word out loud."}
@@ -207,7 +207,7 @@ export default function ExercisePage() {
         </Card>
       )}
 
-      <p className="hidden text-center text-sm text-slate-500 sm:block dark:text-slate-400">
+      <p className="hidden text-center text-sm text-slate-500 sm:block">
         Keyboard: <kbd className="rounded border px-1">R</kbd> record/stop · <kbd className="rounded border px-1">H</kbd> hear ·{" "}
         <kbd className="rounded border px-1">T</kbd> try again · <kbd className="rounded border px-1">N</kbd> next word
       </p>

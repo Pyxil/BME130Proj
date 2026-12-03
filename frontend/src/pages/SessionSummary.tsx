@@ -30,7 +30,7 @@ export function SessionSummaryView({ session, onNew }: { session: SessionOut; on
       <div className="flex flex-col items-center gap-4 text-center">
         <ScoreRing score={session.average_score != null ? Math.round(session.average_score) : null} label="Average best score" />
       </div>
-      <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+      <ul className="divide-y divide-slate-100">
         {session.words.map((w) => (
           <li key={w.position} className="flex items-center justify-between gap-3 py-3">
             <span className="text-lg font-bold">{w.word.word}</span>

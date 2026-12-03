@@ -50,7 +50,7 @@ export default function PracticeSetupPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="studio-heading">Practice your pronunciation</h1>
-          <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">Choose some words. Listen, then give them a try.</p>
+          <p className="mt-1 text-lg text-slate-700">Choose some words. Listen, then give them a try.</p>
         </div>
         <img src={fox} alt="" width="88" height="88" className="size-16 shrink-0 sm:size-[88px]" />
       </div>
@@ -68,11 +68,11 @@ export default function PracticeSetupPage() {
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {MODES.map((m) => (
               <label key={m.mode}
-                className={`flex cursor-pointer gap-3 rounded-xl p-4 ring-2 transition ${mode === m.mode ? "bg-brand-50 ring-brand-600 dark:bg-brand-900/40" : "ring-slate-200 hover:ring-brand-300 dark:ring-slate-700"}`}>
+                className={`flex cursor-pointer gap-3 rounded-xl p-4 ring-2 transition ${mode === m.mode ? "bg-brand-50 ring-brand-600" : "ring-slate-200 hover:ring-brand-300"}`}>
                 <input type="radio" name="mode" value={m.mode} checked={mode === m.mode} onChange={() => setMode(m.mode)} className="mt-1.5 h-5 w-5 accent-brand-700" />
                 <span>
                   <span className="block text-lg font-bold">{m.title}</span>
-                  <span className="text-slate-600 dark:text-slate-400">{m.text}</span>
+                  <span className="text-slate-600">{m.text}</span>
                 </span>
               </label>
             ))}
@@ -82,7 +82,7 @@ export default function PracticeSetupPage() {
           <div className="mt-5">
             <label htmlFor="phoneme" className="block font-bold">Sound to practice</label>
             <select id="phoneme" value={phoneme} onChange={(e) => setPhoneme(e.target.value)}
-              className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg sm:w-96 dark:border-slate-700 dark:bg-slate-900">
+              className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-lg sm:w-96">
               {phonemes.map((p) => (
                 <option key={p.phoneme} value={p.phoneme}>/{p.phoneme}/ - {p.label} ({p.word_count} words)</option>
               ))}
@@ -93,7 +93,7 @@ export default function PracticeSetupPage() {
           <legend className="text-xl font-bold">2. How many words?</legend>
           <div className="mt-3 flex gap-3">
             {[5, 10, 20].map((n) => (
-              <label key={n} className={`flex min-h-12 cursor-pointer items-center rounded-xl px-5 ring-2 ${size === n ? "bg-brand-50 ring-brand-600 dark:bg-brand-900/40" : "ring-slate-200 dark:ring-slate-700"}`}>
+              <label key={n} className={`flex min-h-12 cursor-pointer items-center rounded-xl px-5 ring-2 ${size === n ? "bg-brand-50 ring-brand-600" : "ring-slate-200"}`}>
                 <input type="radio" name="size" className="sr-only" checked={size === n} onChange={() => setSize(n)} />
                 <span className="text-lg font-bold">{n}</span>
               </label>

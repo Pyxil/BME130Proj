@@ -23,10 +23,11 @@
 
 @layer base {
   html {
+    color-scheme: only light;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-slate-50 text-slate-900 antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
   }
@@ -62,7 +63,7 @@
 }
 
 /* Chart tokens (validated with the dataviz palette validator: accent vs de-emphasis gray
-   light ΔE 18.1 CVD / 23.1 normal; dark ΔE 21.4 / 24.0). The gray sits below 3:1 by design,
+   ΔE 18.1 CVD / 23.1 normal). The gray sits below 3:1 by design,
    so charts ship direct labels, tooltips and a table view. */
 :root {
   --chart-accent: #0d9488;
@@ -70,21 +71,10 @@
   --chart-grid: #e2e8f0;
   --chart-axis: #475569;
   --chart-surface: #ffffff;
-  /* Recording vs. standard (validated: light ΔE 15.7 CVD / 16.4 normal; dark 16.1 / 17.1; all >= 3:1).
+  /* Recording vs. standard (validated: ΔE 15.7 CVD / 16.4 normal; both >= 3:1).
      Tritan separation is low, so the standard's line is also dashed and both lines are labeled. */
   --chart-you: #0d9488;
   --chart-standard: #2a78d6;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --chart-accent: #13a898;
-    --chart-muted: #475569;
-    --chart-grid: #1e293b;
-    --chart-axis: #94a3b8;
-    --chart-surface: #0f172a;
-    --chart-you: #13a898;
-    --chart-standard: #3987e5;
-  }
 }
 
 @layer components {
@@ -121,8 +111,4 @@
     font-weight: 600;
   }
   .studio-replay:hover { background: #f4f7e8; }
-  @media (prefers-color-scheme: dark) {
-    .studio-shell { background: #151d1b; color: #f6f4ed; }
-    .studio-player { background: #243632; }
-  }
 }

@@ -44,7 +44,7 @@ export default function AttemptDetailPage() {
   const a = attempt.analysis;
   return (
     <div className="space-y-6">
-      <Link to="/history" className="font-bold text-brand-800 underline dark:text-brand-200">← Back to history</Link>
+      <Link to="/history" className="font-bold text-brand-800 underline">← Back to history</Link>
       <WoodlandHeading companion={cat} title={<>“{a.word}” · attempt {attempt.attempt_number}</>}
         description={new Date(attempt.created_at).toLocaleString()} />
       <Card className="space-y-4">
